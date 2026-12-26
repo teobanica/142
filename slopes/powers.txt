@@ -1,0 +1,4 @@
+73 25 24 8 explicit 0
+73 49 24 8 explicit 0
+2857 239 238 19 explicit 0
+graphs 1466470 single 1438071 bad 3

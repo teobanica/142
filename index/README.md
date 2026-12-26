@@ -1,0 +1,2 @@
+Use Python 3.9 or later with assertions enabled. Run `python3 check.py` to reproduce the two short determinant tables for the mixed index obstruction at 23 and 29. All arithmetic is integral modulo p and all nonempty subsets of the prescribed parity types are tested.
+Run sh check.sh to include the balanced singular support, reversal weights and the order-seven dilation test at 29 in Proposition 6.4.

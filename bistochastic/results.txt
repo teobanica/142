@@ -1,0 +1,20 @@
+p=5   k= 2
+  one fixed: 3   least ratio: 3   passes: 3
+  m moving:       0   passes: 0
+  nonaffine at k=m: 0
+p=7   k= 2 3
+  one fixed: 25   least ratio: 11   passes: 5 5
+  m moving:       4   passes: 0 0
+  nonaffine at k=m: 0
+p=11   k= 2 3 4 5
+  one fixed: 12601   least ratio: 2185   passes: 11 9 9 9
+  m moving:       48   passes: 4 0 0 0
+  nonaffine at k=m: 0
+p=13   k= 2 3 4 5 6
+  one fixed: 491323   least ratio: 69551   passes: 16 11 11 11 11
+  m moving:       400   passes: 0 0 0 0 0
+  nonaffine at k=m: 0
+p=17   k= 2 3 4 5 6 7 8
+  one fixed: 1801272145   least ratio: 186715540   passes: 18 15 15 15 15 15 15
+  m moving:       45504   passes: 0 0 0 0 0 0 0
+  nonaffine at k=m: 0

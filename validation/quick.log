@@ -1,0 +1,94 @@
+Checking stored totals and small cases directly.
+Chirps at 5 (total, affine, symmetric) 14400 2400 720
+Running bistochastic (quick)
+p=5   k= 2
+  one fixed: 3   least ratio: 3   passes: 3
+  m moving:       0   passes: 0
+  nonaffine at k=m: 0
+p=7   k= 2 3
+  one fixed: 25   least ratio: 11   passes: 5 5
+  m moving:       4   passes: 0 0
+  nonaffine at k=m: 0
+p=11   k= 2 3 4 5
+  one fixed: 12601   least ratio: 2185   passes: 11 9 9 9
+  m moving:       48   passes: 4 0 0 0
+  nonaffine at k=m: 0
+p=13   k= 2 3 4 5 6
+  one fixed: 491323   least ratio: 69551   passes: 16 11 11 11 11
+  m moving:       400   passes: 0 0 0 0 0
+  nonaffine at k=m: 0
+p=5   k= 2
+  one fixed, A=0: 3   passes: 3
+  m moving:       0   passes: 0
+  nonaffine at k=m: 0
+p=7   k= 2 3
+  one fixed, A=0: 5   passes: 5 5
+  m moving:       4   passes: 0 0
+  nonaffine at k=m: 0
+p=11   k= 2 3 4 5
+  one fixed, A=0: 1451   passes: 13 9 9 9
+  m moving:       48   passes: 4 0 0 0
+  nonaffine at k=m: 0
+p=13   k= 2 3 4 5 6
+  one fixed, A=0: 38091   passes: 19 11 11 11 11
+  m moving:       400   passes: 0 0 0 0 0
+  nonaffine at k=m: 0
+Both runs match the recorded results.
+Running p19 (quick)
+p=19, (u,v) = (2, 15) trace valuations [9, 18, 27, 18]
+p=19, (u,v) = (10, 14) trace valuations [9, 18, 27, 18]
+p=19, (u,v) = (14, 10) trace valuations [9, 18, 27, 18]
+p=19, (u,v) = (15, 2) trace valuations [9, 18, 27, 18]
+Running p23 (quick)
+p=23, (u,v) = (9, 13) trace valuations [11, 22, 33, 22]
+p=23, (u,v) = (13, 9) trace valuations [11, 22, 33, 22]
+p=23, (u,v) = (16, 18) trace valuations [11, 22, 33, 22]
+p=23, (u,v) = (18, 16) trace valuations [11, 22, 33, 22]
+Running slopes (quick)
+p=31 e=5 checked 60 unordered pairs
+p=43 e=7 checked 126 unordered pairs
+p=103 e=3 checked 102 unordered pairs
+25 primes, 28 odd proper divisor cases, 3 exceptions to determinant test, 288 directly tested pairs.
+73 25 24 8 explicit 0
+73 49 24 8 explicit 0
+graphs 235 single 201 bad 2
+Running support (quick)
+5 2 0 0 1 0 0
+7 2 0 0 2 0 0
+11 4 0 0 4 0 0
+13 8 0 0 4 0 0
+17 16 1 0 8 0 0
+19 16 0 0 16 0 0
+23 32 1 1 32 1 1
+29 128 3 3 64 1 1
+31 128 1 1 128 2 3
+37 512 2 14 256 1 3
+41 1024 2 16 512 1 6
+43 1024 8 18 1024 3 16
+47 2048 8 38 2048 2 42
+53 8192 20 146 4096 4 71
+59 16384 22 221 16384 13 291
+Running gaps (quick)
+90 exact interpolation comparisons passed.
+single gap 1 2 51 [3, 17]
+single gap 1 4 600019 [7, 85717]
+single gap 2 2 43 [43]
+single gap 2 4 531195 [3, 5, 7, 5059]
+block 1 0 [4] 17 [17]
+block 1 0 [8] 85717 [85717]
+block 1 0 [4, 8] 82417 [73, 1129]
+block 2 0 [4] 43 [43]
+block 2 0 [8] 5059 [5059]
+block 2 0 [4, 8] 5449 [5449]
+Remaining: [(5449, 2, 0, [4, 8])]
+Running index (quick)
+23 [2, 22, 22, 16, 22, 8, 17]
+29 [2, 9, 8, 4, 26, 5, 24, 4]
+Only balanced singular pattern at 9: [((1, 5, 7), (2, 4, 8), 0, 17)]
+No reversing symmetry among the 784 weight ratios
+Dilation test 57624 18472 32 empty and full supports [8, 24]
+Running cubic (quick)
+103 1 2 58
+82 primes, 1 evaluation tests
+Running angles (quick)
+Bistochastic checks passed (quick). Use sh check.sh full for the full searches.

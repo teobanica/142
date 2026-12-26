@@ -1,0 +1,5 @@
+# Resolvent on moved points
+
+Run `sh check.sh full` through 101, or `sh check.sh quick` through 59. The executable checks all parity subsets. For each prime the first triple of counts refers to odd degrees and the second to even degrees. Each triple records the number of subsets, the number needing evaluation of the polynomial matrix, and the number discarded on the singular branch by the restrictions on omitted degrees. The first test computes every principal minor of the linear coefficient matrix by Schur complements. After a zero pivot we test supersets directly with row pivoting. A nonzero determinant of the coefficient matrix gives the lowest possible nonzero term of the polynomial determinant. The program never infers a polynomial identity from sampling.
+
+The unresolved lines indicate a failed sufficient test, not an example of finite order. Bit i of mask encodes presence of degree parity + 2*i, with parity 1 for odd and 2 for even. Take the complement within degrees 1,...,(p-3)/2 of that parity to recover the omissions in the paper. The next line resumes counts for that prime.

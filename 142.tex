@@ -1,0 +1,2093 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,left=28mm,right=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\usepackage[colorlinks=true,citecolor=citeblue,linkcolor=linkred,urlcolor=urlgreen,bookmarksnumbered=true,pdflang={en},pdftitle={Finite order of bistochastic Fourier matrices},pdfauthor={Teo Banica and Santiago Pineda Montoya}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\newtheorem{introcorollary}[introtheorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\parskip}{1.2pt}
+\setlength{\emergencystretch}{2em}
+% Keep each statement together while allowing its proof to break across pages.
+\newcommand{\keepstatement}[1]{\AddToHook{env/#1/begin}{\samepage}}
+\keepstatement{theorem}\keepstatement{proposition}\keepstatement{lemma}
+\keepstatement{corollary}\keepstatement{definition}\keepstatement{example}
+\keepstatement{question}\keepstatement{conjecture}
+\keepstatement{introtheorem}\keepstatement{introcorollary}
+\linespread{0.978}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\frontsection}[1]{\section*{#1}}
+\tikzset{blocknode/.style={draw=black!65,rounded corners=1.5pt,line width=.48pt,
+   text width=40mm,minimum height=12.5mm,inner sep=2.8pt,align=center,font=\small},
+   goal/.style={blocknode,draw=black,line width=.85pt,fill=black!7},
+   inputnode/.style={blocknode,draw=citeblue,dashed},
+   leads/.style={-{Stealth[length=2mm]},line width=.6pt,draw=black!75}}
+\title[Bistochastic Fourier matrices]{Finite order of bistochastic Fourier matrices}
+\author{Teo Banica}
+\author{Santiago Pineda Montoya}
+\address{Santiago Pineda Montoya, Independent researcher, Medell\'in, Colombia}
+\email{sapinedamoscience@gmail.com}
+\date{December 26, 2026}
+\subjclass[2020]{Primary 15B34, 11T06. Secondary 05B20, 11T24, 15A18}
+\keywords{Bistochastic Hadamard matrix, Fourier matrix, finite order, permutation polynomial, Gauss sum, mixed moments}
+\begin{document}\lefthyphenmin=2\righthyphenmin=3\relax
+\begin{abstract}
+A bistochastic matrix in the prime Butson Fourier class has a quadratic representation. Whether the normalized matrix has finite order depends only on the relative permutation. We show that finite order is equivalent to affineness through $19$. At $19$ four extra permutations up to translation pass three integral trace tests and fail the fourth. For every odd prime we prove the criterion for involutions and obtain restrictions from mixed moments, cycle lengths and invariant polynomials. For any nonaffine permutation $r$ and fixed $a,b$ at $p\ge23$, at most $p-7$ nonzero multipliers $u$ give finite order for $ur+au+b$. The general affine criterion remains open.
+\end{abstract}
+\maketitle
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\enlargethispage{2pt}
+\frontsection{Introduction}
+
+Put $w=e^{2\pi i/19}$. Fix $0$, multiply the nonzero squares modulo $19$ by $15$, and multiply the nonsquares by $2$. Both multipliers are nonsquares, so this gives a permutation $r$. Form the matrix
+\[
+                  K_{ij}=w^{(i-r(j))^2}.
+\]
+Every row and every column has the same sum. The traces of the first three powers of $K/\sqrt{19}$ are algebraic integers. Nevertheless this unitary has infinite order. With $v(w-1)=1$ the four valuations $v(Tr(K^k))$ are $9,18,27,18$, whereas the fourth would have to be at least $36$. The example occurs in Theorem~\ref{bist19}. Can the same failure occur at a smaller prime? Which permutations can pass all the tests?
+
+For the rest of the paper let $p=2m+1\ge5$ be prime, $n=p-1$ and $w=e^{2\pi i/p}$. The case $p=3$ will be immediate. Write $B(p,p)$ for the complex Hadamard matrices of size $p$ with entries in the group $\mu_p$ of $p$th roots of unity \cite{but}. Thus $KK^*=pI$ for $K\in B(p,p)$. We denote by $\mathcal B_p$ the matrices in $B(p,p)$ equivalent to the Fourier matrix $(w^{ij})_{i,j\in\F_p}$ under row and column permutations and phase changes. We keep the rows and columns labelled. The uniqueness theorem of Hirasaka, Kim and Mizoguchi \cite{hkm} identifies $\mathcal B_p$ with all of $B(p,p)$ through $17$.
+
+We call $K$ bistochastic when all row and column sums have one common value. In the setting of \cite{bisto} this condition is related to bi-unimodular vectors. Here it removes the freedom to choose a phase at every point of a permutation graph. The companion paper \cite[Sections~1--4]{first} studies that freedom in the general finite order problem. We use its arithmetic tests and quadratic coefficient formula. Our question is whether the common sum forces the two Fourier coordinates to be affinely related whenever the normalized matrix has finite order.
+
+Theorem~\ref{chirps} writes the exponent as $c+a(x_i-y_j)^2$ with $a\ne0$ and two bijective coordinates $x,y$. After simultaneous reindexing, only the relative permutation $r=y\circ x^{-1}$ matters for finite order. Up to a scalar and Galois conjugation the unitary is
+\[
+           V(r)=p^{-1/2}\big(w^{(i-r(j))^2}\big)_{i,j\in\F_p}.
+\]
+We call a power trace \emph{integral} when the trace of that power of the normalized matrix is an algebraic integer.
+
+\begin{introtheorem}\label{introrelative}
+For primes $5\le p\le19$ the following are equivalent.
+\begin{enumerate}
+\item $V(r)$ has finite order.
+\item $Tr(V(r)^k)$ is integral for $1\le k\le h_p$, where $h_p=3$ through $17$ and $h_{19}=4$.
+\item $r(x)=ux+v$ with $u\in\F_p^\times$ and $v\in\F_p$.
+\end{enumerate}
+Exactly $p!\,p(p-1)$ of the $(p!)^2$ bistochastic matrices in $\mathcal B_p$ have finite order after normalization. At $19$ the first three tests admit four extra permutations up to translation of the fixed point.
+\end{introtheorem}
+
+Proposition~\ref{baff} proves sufficiency for all odd primes. Theorems~\ref{bfinite} and~\ref{bist19} prove necessity in the stated range. Corollary~\ref{bcount} treats the count and its symmetric subfamily through $17$. At $19$ the count follows from the same parametrization. We make no uniqueness assumption for $B(19,19)$.
+
+For a nonaffine $r$ write $d=\min(\deg r,\deg r^{-1})$ using the polynomial representatives of degree less than $p$. Define, in $\F_p$,
+\[
+ M_{ab}=\sum_x r(x)^a x^b,\quad I=\min\{a+b:M_{ab}\ne0\},\quad
+ S=\{a:M_{a,I-a}\ne0\},
+\]
+where $0\le a,b\le n$. The least total degree $I$ describes the first nonzero layer of the mixed moments. It is denoted also by $\delta_*$.
+
+\begin{introtheorem}\label{introstruct}
+For any $p\ge5$, finite order forces $\det(M_{ab})_{1\le a,b\le k}=0$ for $1\le k<m$. For a nonaffine $r$ it forces
+\[
+                   p\le 2(d-2)^2\sqrt p+d-2.
+\]
+For involutions the first two integral traces already force the identity or an affine reflection. When $p\equiv3\pmod4$ a nonaffine solution cannot contain a transposition.
+\end{introtheorem}
+The determinant and degree tests are Theorems~\ref{allminors} and~\ref{bistodegree}. The restrictions on cycles are Theorem~\ref{allinvolutions} and Corollary~\ref{notranspositions}. Corollaries~\ref{twofinite} and~\ref{powerall} determine the least slope for two distinct multipliers on the square classes through $4093$ and for power graphs through $8191$, respectively.
+
+By Lemma~\ref{displacements}, a nonaffine permutation with integral first trace has just two possibilities. Either it has one fixed point or it moves precisely $m$ points. The second possibility can be studied through the polynomials constant on its cycles.
+
+\begin{introtheorem}\label{intromoved}
+Suppose $r$ moves exactly $m$ points and $V(r)$ has finite order.
+\begin{enumerate}
+\item Every nonconstant polynomial invariant under $r$ has degree at least five.
+\item If $p\equiv3\pmod4$, then for each fixed point $z$ the number $k$ of distinct ratios $(r(x)-z)/(x-z)$ on moved points satisfies
+\[
+                 k+\sqrt{2k-1}\ge \frac{m/2-5}{2\sqrt p}.
+\]
+\item For fixed $s\ge2$ and $\varepsilon>0$, on a set of primes of relative density one, if there are at most $s$ nontrivial cycles then at least $p^{1/s-\varepsilon}$ moved points lie outside the longest cycle.
+\end{enumerate}
+\end{introtheorem}
+Theorems~\ref{nocubicgap} and~\ref{manydirections} give (1) and (2). Corollary~\ref{gapdensity} gives (3). The resolvent of Theorem~\ref{resolvent} and the exact tests in Corollary~\ref{sparsefinite} exclude this entire branch through $59$.
+
+\begin{introtheorem}\label{introlines}
+Fix a nonaffine $r$. If $I\ge3$, for each $u\ne0$ at most $2I-4$ centers $c$ make the first two power traces of $V(ur+c)$ integral. There is at most one such center when $x-ur(x)$ is not a permutation. For $p\ge23$, on each prescribed line $c=au+b$, at most $p-7$ nonzero $u$ give finite order, with no restriction on $I$.
+\end{introtheorem}
+Theorem~\ref{angular} and Corollary~\ref{pencil} give the two bounds. The first open prime is $23$. A nonaffine example there would have one fixed point, trivial stabilizer under affine conjugation and inversion, permutation order at least $11$ and $I\in\{3,5,7\}$ by Proposition~\ref{bist23} and Corollaries~\ref{permutationperiod} and~\ref{oddindex23}. For $I=3$ the parity restriction forces singleton support, and Corollary~\ref{third23} leaves at most six pairs $(u,c)$ per graph. At $29$ the stabilizer is again trivial and $I\in\{3,5,7,9\}$ by Proposition~\ref{stabilizer29} and Corollary~\ref{oddindex23}.
+
+\frontsection{Proof strategy and dependencies}
+
+There are two useful ways to read the kernel. Its diagonal records the squared displacements. Its powers record sums along closed walks. We first make these tests exact, then replace the enumeration of permutations by conditions on mixed moments and on polynomials constant along cycles.
+\begin{center}
+\begin{tikzpicture}
+\node[inputnode] (a) at (0,0) {Trace valuations\\\cite[Sections~1, 4]{first}};
+\node[blocknode] (b) at (5.2,0) {Displacements and\\trace counts\\\ref{displacements}, \ref{bfinite}, \ref{bist19}};
+\node[goal] (c) at (10.4,0) {Theorem~\ref{introrelative}\\Primes through $19$};
+\node[inputnode] (d) at (0,-1.85) {Quadratic coefficient\\\cite[Thm.~9.1]{first}};
+\node[blocknode] (e) at (5.2,-1.85) {Minors and degree\\\ref{allminors}, \ref{bistodegree}};
+\node[goal] (f) at (10.4,-1.85) {Theorem~\ref{introstruct}\\Graph and cycle tests\\\ref{allinvolutions}, \ref{notranspositions}};
+\node[blocknode] (g) at (0,-3.7) {Resolvent\\\ref{resolvent}, \ref{gapinteger}};
+\node[blocknode] (h) at (5.2,-3.7) {Cycles and fibres\\\ref{gapdensity}, \ref{nocubicgap}};
+\node[goal] (i) at (10.4,-3.7) {Theorem~\ref{intromoved}\\Moved points\\\ref{manydirections}};
+\node[blocknode] (j) at (0,-5.55) {First mixed degree\\\ref{gaussblock}, \ref{centers}};
+\node[blocknode] (k) at (5.2,-5.55) {Second trace\\\ref{angular}, \ref{rationalcenters}};
+\node[goal] (l) at (10.4,-5.55) {Theorem~\ref{introlines}\\Centers and lines\\\ref{pencil}};
+\foreach \a/\b in {a/b,b/c,d/e,e/f,g/h,h/i,j/k,k/l}
+ \draw[leads] (\a)--(\b);
+\end{tikzpicture}
+\end{center}
+\noindent Shading marks the principal conclusions. Dashed boxes indicate inputs from the companion paper. The rows group the main arguments. Within a row, the references identify the results needed for each part.
+
+The first row uses finite enumerations. The general obstructions in the other rows also apply beyond the enumerated range. The exclusions at individual small primes and the tests on prescribed sets of degrees are identified separately in the proofs.
+
+\section{Bistochastic forms in the Fourier class}\label{sec:bisto}
+
+Let $R_+,R_-$ denote respectively the nonzero squares and nonsquares of $\F_p$, and let $\chi$ be the quadratic character extended by zero. Write $\xi_i$ for the standard coordinate vectors and $\mathbf1$ for their sum. We begin by determining the row and column phases.
+\begin{definition}\label{bistodef}
+A complex Hadamard matrix $K$ of size $p$ is called bistochastic if $K\mathbf1=K^t\mathbf1=\lambda\mathbf1$ for some $\lambda\in\C$, where $\mathbf1$ is the all-ones vector.
+\end{definition}
+
+The row condition alone implies $|\lambda|=\sqrt p$ by taking norms, and then $K^*\mathbf1=\bar\lambda\mathbf1$ by unitarity after normalization. Hence the column condition follows. For the Fourier matrix the search for bistochastic forms leads to bi-unimodular sequences and cyclic roots, as explained in \cite[Section 1]{bisto}. Restricting the entries to $\mu_p$ gives a particularly simple answer.
+
+\begin{theorem}\label{chirps}
+For every prime $p\ge5$, the bistochastic matrices in $\mathcal B_p$ are precisely
+\[
+           K_{ij}=w^{c+a(x_i-y_j)^2},\qquad a\in\F_p^\times,\quad c\in\F_p ,
+\]
+where $x,y$ permute $\F_p$. Requiring $x_0=0$ and $x_1=1$ makes the representation unique. In particular there are $(p!)^2$ such matrices.
+\end{theorem}
+\begin{proof}
+Use independent row and column coordinates $x,y$ and write the exponent as $A(x)+xy+B(y)$, as in \cite[Proposition~1.3]{first}. The row condition gives
+\[
+                   \left|\sum_y w^{xy+B(y)}\right|^2=p
+\]
+for all $x$. Expand the square and compare Fourier coefficients in $x$. For $h\ne0$ this gives
+\[
+                   \sum_y w^{B(y+h)-B(y)}=0 .
+\]
+A sum of $p$ elements of $\mu_p$ vanishes only when each root occurs once, by the minimal polynomial of $w$. Thus all the differences $B(y+h)-B(y)$ permute the field.
+
+Such functions are called planar. By the prime field theorem of Gluck \cite{gluck}, Hiramine \cite{hiramine} and R\'onyai and Sz\H onyi \cite{rs}, we have $B(y)=by^2+dy+e$ with $b\ne0$. See also the circulant Butson problem in Hiranandani and Schlenker \cite{hs}. Completing the square gives the row sum
+\[
+            w^{A(x)+e-(x+d)^2/(4b)}\sum_z w^{bz^2}.
+\]
+The Gauss sum is nonzero, so the first exponent is constant, say $c$. The entry exponent is now $c+(x+d+2by)^2/(4b)$. This gives the stated expression by changing the column coordinate. Conversely each such matrix belongs to $\mathcal B_p$ by expansion of the square, and summing in either variable gives the same Gauss sum times $w^c$.
+
+A common affine change of $x,y$ and a change of $a$ arrange $x_0=0$, $x_1=1$. The rectangular differences with row and column $0$ are $-2a x_i(y_j-y_0)$. For any $j\ne0$ divide by the difference for row $1$ to recover $x_i$. Each column as a quadratic polynomial in $x_i$ now recovers $a,y_j,c$. Thus the number of matrices is $(p-2)!\,p!\,(p-1)p=(p!)^2$.
+\end{proof}
+
+For the trace tests let $\pi=w-1$ and normalize the valuation above $p$ by $v(\pi)=1$, so $v(p)=n$. For $K\in\mathcal B_p$ put $s_1=\min_\lambda v(\lambda)$ over its eigenvalues, using a fixed extension of $v$. In the reduction of \cite[Propositions~1.3--1.4]{first}, finite order of $K/\sqrt p$ means $s_1=m$. A single normalized power trace is integral exactly when $v(Tr(K^k))\ge km$, since only the prime above $p$ can occur in the denominator. The tests for $1\le k\le m$ together are sufficient. The scalar and a possible sign from conjugating $\sqrt p$ do not change these tests.
+
+After simultaneous reindexing by $x$ only the permutation $r=y\circ x^{-1}$ remains. The scalar $w^c$ does not affect finite order, and neither does $a$ by Galois conjugation. Both operations preserve algebraic integrality of each normalized trace. We are led to the unitary
+\[
+                      V(r)_{ij}=\frac1{\sqrt p}w^{(i-r(j))^2}.
+\]
+When $r$ is the identity this is a circulant matrix. Interchanging its first $2$ columns preserves bistochasticity, but changes the trace of the unnormalized matrix from $p$ to $p+2(w-1)$. The latter has valuation $1<m$, so the period becomes infinite.
+
+\begin{proposition}\label{baff}
+If $r(j)=uj+v$ with $u\ne0$, then $V(r)$ has finite order at every odd prime.
+\end{proposition}
+\begin{proof}
+On the Fourier vector $f_t=(w^{tj})_j$, substitution of $z=i-uj-v$ gives
+\[
+ V(r)f_t=\gamma\, w^{-tv/u-t^2/(4u^2)} f_{t/u},
+ \qquad \gamma=\frac1{\sqrt p}\sum_z w^{z^2}.
+\]
+Indeed $z^2-tz/u=(z-t/(2u))^2-t^2/(4u^2)$. Counting the preimages of squaring gives $\gamma=p^{-1/2}\sum_{t\ne0}\chi(t)w^t$. Thus the Gauss sum satisfies $\gamma^2=\chi(-1)$ by the product formula in \cite[proof of Theorem~2.1]{first}. It follows that the operator permutes a basis with multipliers which are roots of unity.
+\end{proof}
+
+The scalar $w^c$ can change the period. For instance, take $p=5$ and $r(j)=2j$. The four nonzero Fourier indices form a single cycle under $t\mapsto t/2$. Their squares sum to zero in $\F_5$ and $\gamma^2=1$, so $V(r)$ has order $4$. The same cycle forces every period of $wV(r)$ to be a multiple of $4$. Since $(wV(r))^4=w^4 I$, its order is $20$.
+
+\section{Trace tests and the transition at nineteen}\label{sec:traces}
+
+The first trace detects the fixed points. It also controls all the other displacements up to sign. Set $K=\sqrt p\,V(r)$ and $b_i=(i-r(i))^2$.
+
+\begin{lemma}\label{displacements}
+For any prime $p\ge5$, if $Tr(V(r))$ is integral, then $r$ is a translation, has one fixed point with each nonzero square occurring twice among the $b_i$, or moves $m$ points with each nonzero square occurring once.
+\end{lemma}
+\begin{proof}
+Let $n_s$ count the occurrences of $s$ among the $b_i$. The first trace forces, by \cite[Lemma~4.1]{first},
+\[
+                  \sum_{s\in R_+}n_s s^j=0\quad(1\le j<m)
+\]
+in $\F_p$. This matrix of powers has rank $m-1$ by Vandermonde, and the constant vector lies in its kernel. Thus all the nonzero square counts agree modulo $p$. As their sum is at most $2m+1$, the possibilities are
+\[
+\begin{array}{c|c|c}
+ & n_0 & n_s\ (s\in R_+)\\ \midrule
+ \text{One fixed point}&1&2\\
+ \text{Exactly }m\text{ moved points}&m+1&1
+\end{array}
+\]
+and the case of a constant diagonal. In the latter case $r(i)=i\pm d$ for fixed $d$. If $d\ne0$, a plus at $i$ precludes a minus at $i+2d$ by injectivity. This forces a constant sign around the cycle, giving a translation.
+\end{proof}
+
+For $k\ge1$ let $c^{(k)}_s$ count the ordered closed walks $i_1,\ldots,i_k$, with $i_{k+1}=i_1$, such that $\sum_j(i_j-r(i_{j+1}))^2=s$ in $\F_p$. Expanding the product gives $Tr(K^k)=\sum_s c^{(k)}_s w^s$. We use the integral basis test of \cite[Lemma~4.5]{first} in the form
+\[
+ v(Tr(K^k))=\min_{0\le l\le p-2}
+ \left\{l+n v_p\left(\sum_{s=l}^{p-2}\binom{s}{l}
+                (c^{(k)}_s-c^{(k)}_{p-1})\right)\right\}.
+\]
+Here $v_p(p)=1$, $v_p(0)=+\infty$ and the indices $s$ are represented in $[0,p-1]$. In particular for $k=2$ the threshold is $2m=n$, so the ordered counts $c_s=c^{(2)}_s$ must all agree modulo $p$. Indeed the triangular binomial matrix is invertible modulo $p$. This is the ordered-walk version of the coefficient test in \cite[Proposition~4.3]{first}.
+
+We can now determine when the first three traces suffice.
+
+\begin{theorem}\label{bfinite}
+For $5\le p\le17$ prime and $r$ a permutation of $\F_p$, the following are equivalent.
+\begin{enumerate}
+\item $V(r)$ has finite order.
+\item $Tr(V(r)^k)$ is an algebraic integer for $k=1,2,3$.
+\item $r$ is affine.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The implication (3) $\Rightarrow$ (1) follows from Proposition~\ref{baff}, and (1) implies (2). We give the enumeration proving (2) $\Rightarrow$ (3). By Lemma~\ref{displacements}, apart from translations it suffices to test the two cases in its table. We need $v(Tr(K^k))\ge km$ for $1\le k\le3$.
+
+Conjugating $r$ by an affine map preserves our tests by simultaneous reindexing and a change of $a$ in Theorem~\ref{chirps}. With one fixed point, move it to $0$ and split the remaining inputs into $1,\ldots,m$ and $-1,\ldots,-m$. Choose the set of images of the first half, leaving its complement in $\F_p^\times$ for the second half. Enumerate the bijections on each half without fixed points. Record the multiplicities of the displacements up to sign, discarding a third occurrence. If $d_j$ counts displacements $\pm j$, store the integer
+\[
+                       \sum_{j=1}^m d_j 3^{j-1}.
+\]
+Two lists fit together exactly when the codes sum to $3^m-1$. Indeed the ternary digits of the complementary code are $2-d_j$. This accounts once for every permutation in the first case with fixed point $0$. By dilation we may require the least representative of $r(i)/i$, $i\ne0$, to occur at $1$. All ties are retained.
+
+In the second case translate the set of moved points so that its sum is zero. This can be done uniquely since $p$ does not divide $m$. Enumerate the $m$-element sets with this property, and all their permutations using each displacement up to sign once. Fix every point outside the set.
+
+For the second trace we count ordered pairs $i,j$ according to the value of
+\[
+                      (i-r(j))^2+(j-r(i))^2.
+\]
+The counts must agree modulo $p$. For the third trace use \cite[Lemma~4.5]{first} on the closed walks with edge weight $(i-r(j))^2$. The program \texttt{bistochastic/check.cpp} gives the following counts. The first column for the fixed point case precedes the dilation test. The next one includes it.
+\begin{center}
+\begin{tabular}{r|rrrr|rrr}
+\toprule
+&\multicolumn{4}{c|}{One fixed point at $0$}&\multicolumn{3}{c}{$m$ moved points}\\
+$p$&Joined&Dilation&$k=2$&$k=3$&Centered&$k=2$&$k=3$\\
+\midrule
+$5$ & $3$ & $3$ & $3$ & $3$ & $0$ & $0$ & $0$\\
+$7$ & $25$ & $11$ & $5$ & $5$ & $4$ & $0$ & $0$\\
+$11$ & $12\,601$ & $2\,185$ & $11$ & $9$ & $48$ & $4$ & $0$\\
+$13$ & $491\,323$ & $69\,551$ & $16$ & $11$ & $400$ & $0$ & $0$\\
+$17$ & $1\,801\,272\,145$ & $186\,715\,540$ & $18$ & $15$ & $45\,504$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $5$ the second trace already suffices, so the entries for $k=3$ follow from the affine case. In each row the $p-2$ maps $r(i)=ui$, $u\ne0,1$, occur in the first case and pass every test. They account for the entire final count, proving (3).
+\end{proof}
+
+There is a second way to reduce the first list, which checks the calculation without the dilation condition. Write $A=\sum i^2 r(i)$, $B=\sum i r(i)^2$. Conjugate the matrix to move the row phase $i^2$ to the columns. The resulting permutation and phase are $-2r(i)$ and $i^2+r(i)^2$. Thus the cubic equation of \cite[Proposition~4.4]{first} becomes
+\[
+                    2B(-2A)+(-2A)(4B)=-12AB=0 .
+\]
+Inverting $r$ interchanges $A,B$ and corresponds to transposing $V(r)$ and reindexing. We may therefore impose $A=0$, by matching the two partial sums with opposite signs. At $17$ this leaves $106\,090\,033$ permutations, then $31$ after the second trace and $15$ after the third, again all affine. The intermediate counts differ because the two searches impose different conditions on the representatives.
+
+\begin{corollary}\label{bcount}
+For $5\le p\le17$ prime, exactly $p!\,p(p-1)$ of the $(p!)^2$ bistochastic matrices in $B(p,p)$ have finite order after normalization, including all $p!(p+1)$ symmetric bistochastic matrices.
+\end{corollary}
+\begin{proof}
+By Hirasaka, Kim and Mizoguchi \cite{hkm} and Theorem~\ref{chirps} we have $p!$ choices of $x,a,c$. By Theorem~\ref{bfinite} precisely the $p(p-1)$ choices $y=ux+v$ give finite order. Now symmetry forces $x_i(y_j-y_0)=x_j(y_i-y_0)$ by rectangular differences. Taking $j=1$ gives $y=ux+v$. Comparing $(x_i-ux_j-v)^2$ with $(x_j-ux_i-v)^2$ gives $u^2=1$ and $(1+u)v=0$. Thus $y=v-x$ for arbitrary $v$, or $y=x$, giving $p+1$ choices.
+\end{proof}
+
+For $p=3$ every permutation is affine. The proof of Theorem~\ref{chirps} works unchanged and all the bistochastic matrices in $B(3,3)$ give finite order.
+
+\subsection*{Eigenvectors with entries in the group of roots}
+
+Return to $U=H/\sqrt p$ with $H_{ij}=w^{i\sigma(j)+\tau(j)}$, where $\sigma$ permutes $\F_p$ and $\tau(0)=0$. Following \cite[Proposition~1.5]{first}, call a finite order pair exotic if it falls outside the family with $\sigma$ affine and $\deg\tau\le2$. An eigenvector whose coordinates lie in $\mu_p$ supplies the diagonal similarity needed to apply our count.
+
+\begin{corollary}\label{flat}
+For $5\le p\le17$ prime, no exotic matrix $U$ has an eigenvector with entries in $\mu_p$.
+\end{corollary}
+\begin{proof}
+If $v$ is such a vector, conjugation by $diag(v)$, with the inverse on the left, makes $H$ bistochastic. It preserves finite order after normalization. In Theorem~\ref{chirps}, taking rectangular differences at $0$ gives
+\[
+           i(\sigma(j)-\sigma(0))=-2a x_i(y_j-y_0).
+\]
+Since $x_1=1$ we have $x_i=i$. Theorem~\ref{bfinite} forces $y$ affine, and hence $\sigma$ affine. By \cite[Theorem~3.1]{first}, the phase then has degree at most two, contradicting exoticity.
+\end{proof}
+
+For the power family we can remove the bound on $p$. Take $1<d<p-1$ prime to $p-1$ with $-1\in\langle-d\rangle$ modulo $p-1$. The transported power family of \cite[Theorem~2.2]{first} is obtained from the kernel $p^{-1/2}(w^{aij^d})$, $a\ne0$, by simultaneous translation of the coordinates, diagonal conjugation by $p$th roots of unity and a scalar of order dividing $p$.
+
+\begin{proposition}\label{nopower}
+For any $p\ge5$ prime, none of the matrices in this transported power family admits an eigenvector with entries in $\mu_p$.
+\end{proposition}
+\begin{proof}
+The similarities just described preserve the property in question, so consider the exponent $aij^d$. If the eigenvector is $(w^{f(i)})_i$, the exponent after conjugation becomes
+\[
+           aij^d+f(j)-f(i)=c+h(i-y_j)^2,\qquad h\ne0,
+\]
+by Theorem~\ref{chirps} and the rectangular differences as above. Hence $y_j=y_0-aj^d/(2h)$. Setting $j=0$ gives $f(i)=-hi^2+2hy_0 i+f(0)$, while setting $i=0$ gives $f(j)=h(y_j^2-y_0^2)+f(0)$. The quadratic term in the first expression forces $2d=2\ (p-1)$ in the second, since $d$ is odd. With $1<d<p-1$ this gives $d=1+(p-1)/2$. Its being a unit forces $4\mid p-1$. Then $d^2=1\ (p-1)$, so the subgroup generated by $-d$ cannot contain $-1$ for $d\ne1\ (p-1)$. This contradicts the choice of $d$.
+\end{proof}
+
+\subsection*{Nineteen and the fourth trace}
+
+The first three traces cease to suffice at the next prime. The finite order criterion itself continues to hold. Our claim at $19$ concerns $\mathcal B_{19}$, without any assumption that $\mathcal B_{19}=B(19,19)$.
+
+\begin{theorem}\label{bist19}
+Let $r$ be a permutation of $\F_{19}$. The following are equivalent.
+\begin{enumerate}
+\item $V(r)$ has finite order.
+\item $Tr(V(r)^k)$ is an algebraic integer for $1\le k\le4$.
+\item $r$ is affine.
+\end{enumerate}
+For the test through $k=3$, the additional solutions, up to translation of the fixed point to $0$, are precisely
+\[
+ r(0)=0,\qquad r(x)=
+ \begin{cases}
+ ux & x\in R_+,\\
+ vx & x\in R_-,
+ \end{cases}
+ \qquad
+ (u,v)\in\{(15,2),(2,15),(14,10),(10,14)\}.
+\]
+\end{theorem}
+\begin{proof}
+The first trace gives the same alternatives as in Lemma~\ref{displacements}. In the one-fixed-point case put the fixed point at zero. As above, by inversion we may require $A=\sum_i i^2r(i)=0$. This restriction is preserved under conjugation by dilations.
+
+Here $-1$ is a nonsquare. Set $Q=R_+$, so that $\F_{19}^{\times}=Q\sqcup(-Q)$. Put $S=r(Q)$, denote by $S^c$ its complement in $\F_{19}^{\times}$ and put $T=-S^c$. Conjugating by $x\mapsto hx$ with $h\in Q$ replaces $S$ by $hS$, and conjugating by $x\mapsto-hx$ replaces it by $hT$. Retain the least set in this list using the integer code $\sum_{s\in S}2^{s-1}$, where $1\le s\le18$. We can count the retained sets by Burnside's lemma. If $h\in Q$ has order $d\mid9$, the sets fixed by $S\mapsto hS$ are unions of $9/d$ of the $18/d$ cycles. For $S\mapsto-hS^c$ membership must alternate on each of the $9/d$ cycles of multiplication by $-h$, of length $2d$. Thus the number retained out of $\binom{18}{9}=48\,620$ is
+\[
+  \frac1{18}\sum_{d\mid9}\varphi(d)
+    \left(\binom{18/d}{9/d}+2^{9/d}\right)
+   =\frac{48\,620+512+2(20+8)+6(2+2)}{18}=2\,734.
+\]
+
+For each retained $S$, enumerate bijections $f:Q\to S$ and $g:Q\to T$, with $f(i)=r(i)$ and $g(i)=-r(-i)$. Discard fixed points on either half and a third occurrence of any displacement up to sign. Match complementary ternary codes as before, now also requiring $\sum_{i\in Q}i^2f(i)=\sum_{i\in Q}i^2g(i)$ in the field. This is exactly $A=0$. In the other nonconstant case, enumerate permutations with nine moved points after translating their support to have sum zero, as in Theorem~\ref{bfinite}.
+
+The program \texttt{p19/qr.cpp} gives the following counts, using the second trace bins and \cite[Lemma~4.5]{first} for closed walks of lengths up to four. The counts are for the retained sets, with no orbit weights.
+\[
+\begin{array}{l|r|rrr}
+ &\text{Candidates}&k=2&k=3&k=4\\ \hline
+ \text{One fixed point}&465\,797\,570&42&21&17\\
+ \text{Nine moved points}&490\,432&0&0&0
+\end{array}
+\]
+The $17$ dilations other than the identity account for the last column. The four additional permutations through $k=3$ are those displayed above. This list is closed under inversion and conjugation by dilations, so restoring both symmetries introduces no further centered examples. For each of the four, putting $K=\sqrt{19}\,V(r)$, direct counting gives
+\[
+      \big(v(Tr(K^k))\big)_{k=1}^4=(9,18,27,18).
+\]
+In particular, the fourth trace misses the required valuation $36$. This proves the theorem by Proposition~\ref{baff}.
+\end{proof}
+
+It follows that exactly $19!\,19\cdot18$ of the $(19!)^2$ bistochastic matrices in $\mathcal B_{19}$ have finite order after normalization. The argument of Corollary~\ref{flat} also applies at $19$.
+
+Together with Theorems~\ref{chirps} and~\ref{bfinite} and Corollary~\ref{bcount}, this proves Theorem~\ref{introrelative}.
+
+\subsection*{Symmetric cases at twenty-three}
+
+Let $\mathcal R_p$ be the set of permutations $r$ for which $V(r)$ has finite order. The direct product of the affine group with a group of order two acts on $\mathcal R_p$ by conjugation and inversion. This action is on relative permutations, distinct from the action on decorated graphs in \cite[Section~8]{first}.
+
+\begin{proposition}\label{bist23}
+Every nonaffine $r\in\mathcal R_{23}$ has exactly one fixed point and trivial stabilizer under affine conjugation and inversion. Thus
+\[
+                \#\mathcal R_{23}=506+1\,012q,\qquad q\in\Z_{\ge0}.
+\]
+\end{proposition}
+\begin{proof}
+We use the first trace alternatives from Lemma~\ref{displacements}. In the case of eleven moved points, translate their support to have sum zero and then select its least bitmask under dilations. This gives $2\,694$ supports. For each, enumerate bijections using each nonzero displacement up to sign once.
+
+For the one-fixed-point case put the fixed point at zero. Every affine map in a stabilizing operation must then be a dilation. If $r$ commutes with a nonidentity dilation, it commutes with a dilation of order $11$ or with negation, since $22=2\cdot11$. In the first case $r$ acts by multiplication by $u,v$ on the two square classes, where $u,v\ne0,1$ are of the same quadratic character. In the second, assign images to $1,\ldots,11$ and their negatives to the opposite points, using each nonzero image and each nonzero displacement once up to sign.
+
+If conjugation by $x\mapsto hx$ carries $r$ to $r^{-1}$, then $r$ commutes with multiplication by $h^2$. We need only treat $h=1,-1$, when $r$ or $-r$ is an involution, respectively. For $r$ an involution, pair all nonzero points. For $-r$ an involution, each transposition $(i,j)$ contributes twice the displacement $i+j$, while a fixed point $i$ contributes $2i$. Hence the nonzero fixed points of $-r$ are closed under negation, since every displacement up to sign occurs twice. Choose those opposite pairs, then pair the remaining points into transpositions.
+
+The program \texttt{p23/symmetry.cpp} tests the following lists independently, with overlaps allowed. For $k=2$ it uses $AB=0$ and the exact bin test. For $k=3$ it uses the same closed walk test as at $19$.
+\[
+\begin{array}{l|r|rr}
+ &\text{Candidates}& k=2& k=3\\ \hline
+ \text{Two square classes}&221&93&25\\
+ r(-x)=-r(x)&5\,591\,277&21&21\\
+ r\text{ an involution}&1\,515\,283&1&1\\
+ -r\text{ an involution}&1\,522\,059&1&1\\
+ \text{Eleven moved points}&4\,573\,050&0&0
+\end{array}
+\]
+The only nonaffine survivors have $(u,v)=(9,13),(13,9),(16,18),(18,16)$. In each case the first four trace valuations before normalization are $11,22,33,22$, as checked by \texttt{p23/witness.py}. The fourth falls short of $44$. This proves the stabilizer assertion. The affine maps contribute $23\cdot22$ elements and each remaining orbit has size $2\cdot23\cdot22$.
+\end{proof}
+
+\section{Mixed moments and the least slope}\label{sec:moments}
+
+We return to a general prime $p=2m+1\ge5$. The computations at $19$ distinguish the number of traces needed from the question of which permutations work. We give tests which do not specify a fixed number of traces.
+
+\begin{theorem}\label{allminors}
+If $V(r)$ has finite order then
+\[
+       \det\left(\sum_x r(x)^a x^b\right)_{1\le a,b\le k}=0
+           \quad\text{in }\F_p,\qquad 1\le k<m.
+\]
+In particular, if $r$ is obtained from any affine permutation by cycling its values on a single cycle of length $2\le l\le m$, then $V(r)$ has infinite order.
+\end{theorem}
+\begin{proof}
+Multiply the exponent $(x-y)^2$ by $-1/2$ by Galois conjugation and move the row phase to the columns. In the quadratic coefficient formula of \cite[Theorem~9.1]{first}, the permutation is $\sigma=r$ and the two quadratic coefficients are $A=B=-1/2$. For $1\le k<m$, finite order forces the leading term to vanish, since $km>k(k+1)/2$. The multiplier of the displayed minor, up to a nonzero factorial factor, is $P_{\lfloor k/2\rfloor}(AB)$ with $P_j(z)=\sum_{h=0}^j\binom{2h}{h}z^h$. Induction gives
+\[
+ P_j(1/4)=(2j+1)4^{-j}\binom{2j}{j},
+\]
+which is nonzero for the required indices. This proves the first assertion.
+
+In the second assertion the vanishing of the minors is unchanged by undoing the affine map on the values. Put $k=l-1$ and let $V$ have columns $x^a$, $1\le a\le k$, evaluated on the $l$ points in the cycle. The moments for the identity vanish since $2k<p-1$, so the new moment matrix is $V^t(P-I)V$ for a cyclic permutation matrix $P$ of size $l$ (up to transposition). The columns of $V$ give a basis modulo constants by Vandermonde. The map $P-I$ has kernel the constants and image their annihilator, on which $V^t$ is an isomorphism. Thus the minor is nonzero.
+\end{proof}
+
+The minor tests alone do not characterize finite order. For instance the two multipliers $1,-1$ on squares and nonsquares at $p=17$ give a permutation. All entries of its moment matrix with $a+b<8$ vanish and the entry at $(2,6)$ vanishes as well, so every indicated minor is zero. Theorem~\ref{bfinite} excludes it.
+
+\subsection*{The first slope for permutations with two multipliers}
+
+For the bistochastic problem the leading determinant can be computed explicitly in a family containing the four extra survivors at $19$. We give the argument in terms of mixed moments. Write $n=p-1$ and
+\[
+ M_{ab}=\sum_{x\in\F_p}r(x)^a x^b,\qquad
+ \delta_*=\min\{a+b:M_{ab}\ne0\},\qquad
+ S=\{a:M_{a,\delta_*-a}\ne0\}.
+\]
+Here $0\le a,b\le n$ and $M_{0n}=-1$. For a nonaffine permutation we have $\delta_*<n$, since $M_{1,n-d}$ is minus the leading coefficient of the reduced polynomial of degree $d\ge2$. Thus $S\subset\{1,\ldots,\delta_*-1\}$.
+
+\begin{lemma}\label{gaussblock}
+For a nonaffine $r$ and $K=\sqrt p\,V(r)$ the least slope satisfies $s_1\ge\delta_*/2$. The multiplicity of $\delta_*/2$ as a slope is the number of nonzero eigenvalues counted with multiplicity of
+\[
+ B=\left(G_{\delta_*-a,b}M_{b,\delta_*-b}\right)_{a,b\in S},
+ \quad
+ G_{ij}=\begin{cases}
+ \displaystyle\frac{(-1)^j(i+j)!}{i!j!((i+j)/2)!}& i+j\text{ even},\\
+ 0&i+j\text{ odd}.
+ \end{cases}
+\]
+The fractions are evaluated in $\F_p$, with zero numerator when $i+j\ge p$.
+\end{lemma}
+\begin{proof}
+Take integral representatives for the field elements and put $L=(x^a)_{x,a}$, $L_r=(r(x)^a)_{x,a}$. Both Vandermonde determinants are units above $p$. Let $Q$ interpolate the kernel $w^{(x-y)^2}$, so $K=L Q L_r^t$. With $\rho^2=w-1$ and $T=\operatorname{diag}(\rho^a)$, the matrix $T^{-1}QT^{-1}$ is integral and reduces to $G$. Indeed modulo $(w-1)^{n+1}$ we can expand the kernel as
+\[
+ \sum_{h=0}^n(w-1)^h\binom{(x-y)^2}{h}.
+\]
+Reduction to degree at most $n$ in each variable by the monic vanishing polynomial of the representatives never increases total degree. Thus in bidegree $(i,j)$ the first possible term has $2h\ge i+j$. Equality uses only the coefficient of $X^iY^j$ in $(X-Y)^{2h}/h!$, as asserted.
+
+Now $K/\rho^{\delta_*}$ is similar to
+\[
+ (T^{-1}QT^{-1})(\rho^{-\delta_*}T L_r^t L T).
+\]
+The second factor is integral and reduces to the part of $M$ on $a+b=\delta_*$, since a zero residue of an integer gives valuation at least $n$. The product therefore has integral eigenvalues locally, and reduction of its characteristic polynomial counts precisely the eigenvalues of valuation zero. Removing the zero columns and the corresponding rows of the reduced product leaves $B$.
+\end{proof}
+
+\begin{proposition}\label{twoslope}
+Let $r(0)=0$ and let $r(x)=ux$ on nonzero squares and $r(x)=vx$ on nonsquares, where $u,v\in\F_p^\times$ are distinct and $u/v$ is a square. Put $e=\operatorname{ord}(u/v)$. If $e$ is even or $m/e\le 2$, then $s_1=m/2$ and $V(r)$ has infinite order. For $e=m$ the multiplicity of this slope is $m-1$.
+\end{proposition}
+
+\begin{proof}
+Summing powers on the two square classes gives $\delta_*=m$ and
+\[
+ M_{a,m-a}=-(u^a-v^a)/2,\qquad
+ S=\{1\le a<m:e\nmid a\}.
+\]
+Since $e\mid m$, reversing the rows by $a\mapsto m-a$ permutes $S$. Apart from this permutation and invertible column factors, the matrix in Lemma~\ref{gaussblock} is $G_{S,S}$.
+
+Every principal submatrix of $G$ indexed by a progression $c,c+2,\ldots,c+2h-2$ inside $[1,m-1]$ is invertible. Indeed removing nonzero row and column factors leaves
+\[
+ \left(\frac{(2(c+i+j))!}{(c+i+j)!}\right)_{0\le i,j<h}
+ =\left(4^{c+i+j}(1/2)_{c+i+j}\right)_{0\le i,j<h},
+\]
+where $(z)_k=z(z+1)\cdots(z+k-1)$. After factoring the powers of $4$ and the nonzero $(1/2)_{c+i}$ from the rows, up to column factors we obtain the evaluations of the monic polynomials $(1/2+c+X)_j$ at $X=0,\ldots,h-1$. Their determinant is Vandermonde.
+
+If $e=m$, all indices from $1$ to $m-1$ occur, and the even and odd principal blocks are both invertible. If $e$ is even then $m$ is even, so the row reversal preserves parity and all odd indices occur. The resulting odd block is invertible and contributes $m/2$ nonzero eigenvalues. Finally, when $m=2e$ with $e$ odd, the only missing index is $e$ and the even block is invertible. This proves the claim.
+\end{proof}
+
+For $p=19$ both ratios $15/2$ and $14/10$ have order $9$. Thus the four nonaffine permutations passing the first three traces have first slope $9/2$ with multiplicity $8$.
+
+\begin{corollary}\label{twofinite}
+For every prime $5\le p\le4093$ and every two-multiplier permutation as in Proposition~\ref{twoslope} with $u\ne v$, we have $s_1=m/2$ regardless of $e$.
+\end{corollary}
+\begin{proof}
+The program \texttt{slopes/two\_multipliers.cpp} tests all $1\,912$ choices of a prime in this range and an odd divisor $1<e<m$. For each, it builds the even and odd principal blocks of $G_{S,S}$ after removing row and column factors. The entries are $h_{i+j}$, with $h_0=1$ and $h_{2j}=(4j-2)h_{2j-2}$. For even $m$ it suffices that either block be invertible, while for odd $m$ it suffices that both be invertible. The only exceptions to this test are
+\[
+                  (p,e)=(31,5),\ (43,7),\ (103,3).
+\]
+In these three cases the program forms $B$ from Lemma~\ref{gaussblock} for the $60$, $126$ and $102$ unordered pairs of multipliers, respectively. A nonsquare dilation interchanges the multipliers, preserving slopes by Galois conjugacy. For every pair some $Tr(B^j)$, $1\le j\le |S|$, is nonzero modulo $p$. All eliminations use integer arithmetic. Before reduction the entries have absolute value at most $4096^3$, and multiplication by a pivot inverse stays below $4096^4$.
+\end{proof}
+
+\begin{corollary}\label{powerdegree}
+Suppose that $r$ or $r^{-1}$ has reduced degree $d>1$ and write $p-1=qd+t$ with $0\le t<d$. If $t=1$, or $t=2$ with $q$ even, then $s_1=(q+t)/2$. The same conclusion holds for every permutation $r(x)=u(x+b)^d+c$ of degree $d>1$ with $t\le q+1$.
+\end{corollary}
+\begin{proof}
+Inverting $r$ gives the same spectrum by transposition and reindexing. Since $M_{ab}=0$ for $ad+b<n$ and $M_{q,t}\ne0$, for $t=1$ the only index at $a+b\le q+t$ giving a nonzero moment is $(q,1)$. For $t=2$ only $(q,2)$ and possibly $(q+1,1)$ occur. In the stated cases $q+t$ is even, so the matrix in Lemma~\ref{gaussblock} is diagonal with nonzero diagonal entries.
+
+For the power family, independent translations and nonzero scalings of the coordinates preserve the first nonzero total degree and its support by the binomial formula. Thus consider $r(x)=x^d$. Here $\gcd(d,n)=1$ so $t\ne0$. For $a,b\ge1$ with $a+b\le q+t$ we have $ad+b\le(q+t-1)d+1\le2qd+1<2n$. Hence a nonzero moment requires $ad+b=n$, and the only possibility is $(q,t)$. As $d$ is odd, $q+t$ is even and the lemma again gives the assertion.
+\end{proof}
+
+\subsection*{Varying the multiplier and the center}
+
+\begin{theorem}\label{centers}
+Fix a nonaffine permutation $r$ over $\F_p$ and use $\delta_*,S$ from Lemma~\ref{gaussblock}. Write $w_S=\max S-\min S$. Then $\delta_*\le m$. The number of pairs $(u,c)\in\F_p^\times\times\F_p$ for which $V(ur+c)$ has finite order is at most
+\[
+ \begin{cases}
+      pw_S & \delta_*\text{ even},\\
+      pw_S+(p-1-w_S) & \delta_*\text{ odd}.
+ \end{cases}
+\]
+In the even case at most $w_S$ multipliers escape the equality $s_1=\delta_*/2$, uniformly over all centers.
+\end{theorem}
+\begin{proof}
+Write $d=\deg r\ge3$ and $p-1=qd+t$, $0\le t<d$. Then $t>0$, since otherwise $\sum_x r(x)^q$ would be minus the $q$th power of the leading coefficient, contradicting permutation. In the same way $M_{q,t}\ne0$, so $\delta_*\le q+t$. If $q=1$, then $d>m$ and $1+t\le m$. Otherwise $q(d-2)\ge d-1\ge t$, giving $q+t\le m$ again.
+
+Put $F_j(U)=\sum_x(x-Ur(x))^j$. The polynomials with $j<\delta_*$ vanish, while $F_{\delta_*}$ has least and greatest exponents $\min S,\max S$ since the binomial coefficients are units. Thus at most $w_S$ nonzero $u$ are roots. Translating the output does not change the moments at their first nonzero total degree. For even $\delta_*$ the trace of the matrix in Lemma~\ref{gaussblock} is $F_{\delta_*}(u)/(\delta_*/2)!$, proving the claim. For odd $\delta_*$ the first trace condition includes
+\[
+           F_{\delta_*+1}(u)-(\delta_*+1)cF_{\delta_*}(u)=0
+\]
+since $\delta_*+1<2m$. Outside the roots this determines $c$ uniquely.
+\end{proof}
+
+\begin{corollary}\label{powerall}
+For $r(x)=u(x+b)^d+c$, $u\ne0$, $1<d<n=p-1$, $\gcd(d,n)=1$, let $[a]_n$ denote the least positive residue and put
+\[
+                  \lambda_d=\min_{1\le a<n}\big(a+[-da]_n\big).
+\]
+For every prime, $s_1=\lambda_d/2$ except possibly for at most $\lambda_d-2$ choices of $u$, independently of $b,c$. For every prime $5\le p\le8191$ there are no exceptions. In this range each such $V(r)$ has infinite order.
+\end{corollary}
+\begin{proof}
+The first nonzero total degree and its support are preserved by translations in both variables. The moments at that degree are unchanged by translations, since the lower moments vanish. Before translation $M_{a,j}=-u^a$ when $da+j$ is divisible by $n$, and zero otherwise for $a,j>0$. Hence $\delta_*=\lambda_d$ is even, $S$ consists of the minimizing indices and $w_S\le\lambda_d-2$. The first assertion follows from Theorem~\ref{centers}.
+
+For the finite range, \texttt{slopes/powers.cpp} enumerates $1\,466\,470$ pairs $(p,d)$. Of these, $1\,438\,071$ have a unique minimizing index, so the preceding trace is nonzero. In general $S$ is the progression cut out by $(d-1)a\equiv-\lambda_d\bmod n$ inside $1\le a<\lambda_d$. For step two we have $d=1+n/2$, $\lambda_d=m$ and $S$ consists of the odd indices below $m$. This gives the invertible odd block of Proposition~\ref{twoslope}. Otherwise, after removing row and column factors, the test is invertibility of
+\[
+                  (h_{\lambda_d-a+j})_{a,j\in S},\qquad
+ h_0=1,\quad h_{2l}=(4l-2)h_{2l-2},\quad h_{2l+1}=0 .
+\]
+Only $(p,d)=(73,25),(73,49),(2857,239)$ give singular matrices. For these three pairs, restoring the factors $(-1)^{j+1}u^j/((\lambda_d-a)!j!)$ gives the matrix in Lemma~\ref{gaussblock}. For each $u\ne0$ the program checks that its first two power traces do not vanish simultaneously. This proves equality throughout. Since $\lambda_d\le m$, the resulting least slope is strictly below $m$.
+\end{proof}
+
+\subsection*{A degree obstruction at every prime}
+
+There is a range in which the first trace alone decides the problem. We use the degree of the reduced polynomial of a permutation or its inverse, whichever is smaller.
+
+\begin{theorem}\label{bistodegree}
+Let $r$ be a nonaffine permutation of $\F_p$, and put $d=\min(\deg r,\deg r^{-1})$. If
+\[
+                    p>2(d-2)^2\sqrt p+d-2,
+\]
+then $Tr(V(r))$ is not an algebraic integer. In particular, along any sequence of nonaffine examples of finite order with $p\to\infty$, both degrees are at least $(1/\sqrt2-o(1))p^{1/4}$.
+\end{theorem}
+
+\begin{proof}
+The squared displacements are unchanged as a multiset under inversion. Take the permutation of degree $d$ and denote its polynomial by $f$. We have $3\le d\le p-2$, since a quadratic does not permute an odd field, and the coefficient of $X^{p-1}$ is minus the sum of the values. The hypothesis gives $d<(p+1)/2$.
+
+A polynomial is exceptional if it permutes infinitely many finite extensions of $\F_p$. By \cite[Theorem 8.4.4]{zieve}, for a polynomial $g$ of degree $d<p$ this is equivalent to the absence of an absolutely irreducible factor over $\F_p$ in
+\[
+                   \frac{g(X)-g(Y)}{X-Y}.
+\]
+We use the projective plane curve bound of Aubry and Perret \cite{aubryperret}. An absolutely irreducible curve of degree $e$ defined over $\F_p$ has at least $p+1-(e-1)(e-2)\sqrt p$ rational points in the projective plane.
+
+If $f$ were not exceptional, such a factor of degree $e\le d-1$ would give at least
+\[
+               p+1-(d-2)(d-3)\sqrt p-2(d-1)>0
+\]
+affine points off the diagonal, after discarding intersections with the line at infinity and the diagonal. This contradicts injectivity. Thus $f$ is exceptional. In particular $\gcd(d,p-1)=1$ by \cite[Theorem 8.4.26]{zieve}.
+
+Suppose the trace is integral and put $h=f-X$. The constant case in the first trace test gives a translation, and $h$ cannot have $(p+1)/2$ roots. Thus $h^2$ takes the value zero once and each nonzero square twice. Let $N_-$ and $N_+$ count the ordered affine pairs with $h(x)-h(y)=0$ and $h(x)+h(y)=0$, respectively. Counting the pairs with $h(x)^2=h(y)^2$ and counting the pair of zeros twice gives
+\[
+                         N_-+N_+=2p.
+\]
+If $h$ is not exceptional, the additional component for $N_-$ has no rational point at infinity. Indeed $(X^d-Y^d)/(X-Y)$ has no projective root over $\F_p$. After allowing for intersections with the diagonal, we obtain
+\[
+              N_-\ge p+p+1-(d-2)(d-3)\sqrt p-(d-1).
+\]
+The curve for $N_+$ has a unique rational point at infinity, namely $[1:-1:0]$. It is smooth there since $p\nmid d$. The unique geometric component through this point is therefore defined over $\F_p$. Applying the same bound to it gives
+\[
+              N_+\ge p-(d-1)(d-2)\sqrt p.
+\]
+Adding gives $N_-+N_+\ge 3p+2-d-2(d-2)^2\sqrt p>2p$, a contradiction. Thus both $f$ and $h$ are exceptional.
+
+For completeness, two exceptional polynomials of the same degree $3\le d<p$ cannot differ by a nonconstant linear polynomial. Translate the common input and scale both outputs identically so that both are monic with zero coefficient at $X^{d-1}$. By the tame classification \cite[Corollary 8.4.9 and Theorem 8.4.11]{zieve}, the innermost nonlinear factor of each is, up to affine maps, a Dickson polynomial $D_k(X,a)$ of odd prime degree $k$, allowing $D_k(X,0)=X^k$. Recall that
+\[
+       D_k(T+a/T,a)=T^k+(a/T)^k,\qquad
+       D_k(X,a)=X^k-kaX^{k-2}+\text{terms of lower degree}.
+\]
+An input scaling can be absorbed into the parameter and the outer polynomial. An input translation would contribute $d$ times its shift to the coefficient at $X^{d-1}$, so this shift is zero. Hence the two normalized polynomials belong to $\F_p[D_k(X,a)]$ and $\F_p[D_l(X,b)]$, respectively. Their coefficients at $X^{d-2}$ are $-da$ and $-db$. For $d>3$ these agree, while for $d=3$ the classification requires $a=b=0$ since $3\mid p^2-1$. In either case substitute $X=T+a/T$. The two Laurent polynomials have exponents divisible by $k$ and $l$, respectively. Neither contains $T^1$, whereas their difference has a nonzero coefficient there. This proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{oddcenter}
+Suppose $r(a+X)=b+f(X)$ with $f$ odd. Then the first normalized trace is integral if and only if $r$ is a translation or $r(X)-X$ permutes the field. In particular if $r$ or $r^{-1}$ has degree $1<d\le p^{1/4}$ and is either odd up to these translations or indecomposable over $\F_p$, the first trace is nonintegral.
+\end{corollary}
+\begin{proof}
+Put $c=b-a$ and let $N(t)$ count solutions to $r(x)-x=t$. Then $N(t)=N(2c-t)$. With $m$ moved points, $N(0)=m+1$ forces $c=0$, since otherwise $N(2c)$ is equally large. But then $N(t)+N(-t)$ is even, contrary to the required value $1$ for nonzero $t$. With one fixed point we have $N(t)+N(-t)=2$ for all $t$, including zero. Hence $N(t)+N(t+2c)=2$. Iteration around a cycle of odd length gives $N(t)=1$ everywhere. The constant case gives translations, and the converse follows by summing a constant phase or a quadratic Gauss sum.
+
+By \cite[Theorem 8.4.19]{zieve}, a permutation of the indicated degree is exceptional. If indecomposable, it is odd up to translations by the tame classification. The first assertion would make its difference with $X$ another exceptional polynomial by the same degree bound, contradicting the last paragraph of the preceding proof. Inversion preserves the multiset of squared displacements.
+\end{proof}
+
+\section{A resolvent on the moved points}\label{sec:moved}
+
+The first trace leaves one branch with a unique fixed point and another with $m$ moved points. For the latter we can test entire cycle patterns without enumerating their realizations. In fact the following reduction applies to any nonidentity $r$ with support of size $l\le m$.
+
+Write $P\xi_i=\xi_{r(i)}$. In each nontrivial cycle choose a base point $b$ and take all columns $\xi_i-\xi_b$ for the other points of that cycle. Let $R$ consist of these columns and put $d=\operatorname{rank}R$. Read the vectors
+\[
+               R^t(x^j)_{x\in\F_p},\qquad 1\le j<l
+\]
+in increasing degree, retaining a vector whenever it increases the rank over $\F_p$. Call the retained degrees $D$. Interpolation on the support gives $|D|=d$. Thus a degree $j$ is omitted precisely when a monic polynomial of degree $j$ is constant on each cycle. In particular any positive multiple of an omitted degree below $l$ is also omitted.
+
+\begin{theorem}\label{resolvent}
+Define a matrix on $D$ over $\F_p[z]$, zero for $a+b$ odd and otherwise given by
+\[
+ F_{ab}(z)=\frac{(2h)!}{h!}\sum_{u=1}^{p-1}u^{m-h}z^u,
+                       \qquad h=(a+b)/2 .
+\]
+If $V(r)$ has finite order, at least one of the two parity blocks has identically zero determinant. In particular the obstruction excludes every support whose retained degrees in each parity form an arithmetic progression of step two, allowing empty blocks.
+\end{theorem}
+\begin{proof}
+Put $G=\sum_x w^{x^2}$ and $C=(w^{(i-j)^2}/G)_{ij}$. Thus $V(r)=\gamma CP$. By the Fourier calculation in Proposition~\ref{baff}, $C^p=I$ and, for $1\le u<p$,
+\[
+                  (C^u)_{ij}=\frac{\chi(u)}G w^{(i-j)^2/u}.
+\]
+We have $P-I=RJR^t$ with $J$ integral and invertible over $\Z$. Indeed its block on each cycle is the submatrix of $P-I$ obtained by deleting the base point, which is triangular after ordering along the cycle. The omitted row and column are recovered from the zero sums. The determinant identity $\det(I-AB)=\det(I-BA)$ gives
+\[
+ \frac{\det(I-zCP)}{\det(I-zC)}
+    =\det(I_d-JH(z)),\qquad
+ H(z)=R^t\frac{\sum_{u=1}^p z^u C^u}{1-z^p}R.
+\]
+If $CP$ has finite order, the series on the left has integral coefficients at $\pi$.
+
+We may change the columns of $R$ over $\Z_{(p)}$, changing $J$ by inverse congruence. Using the retained moments as coordinates, arrange that column $a$ has moments of orders less than $a$ zero modulo $p$ and moment of order $a$ equal to $1$ modulo $p$. This follows by inverting the square matrix of retained moments. With $\rho^2=\pi$ put $T=\operatorname{diag}(\rho^{m-a})_{a\in D}$. Then $T H(z)T$ is integral coefficientwise. To see this expand $w^{(i-j)^2/u}$ by the binomial theorem with reduced exponent. Its coefficient at $\pi^k$ modulo $p$ is a polynomial of total degree at most $2k$. Pairing with columns $a,b$ kills every term with $2k<a+b$ modulo $p$, and this gain in valuation exceeds $m$. At $2k=a+b$ the remaining coefficient is
+\[
+                    \frac{(-1)^b(2k)!}{a!b!k!u^k}.
+\]
+Since $v(G)=m$ and $\chi(u)\equiv u^m\bmod p$, reduction of $T H(z)T$ modulo $\rho$ gives $F(z)/(1-z^p)$ up to invertible row and column factors. The $u=p$ term vanishes after scaling since all indices are below $m$.
+
+Now
+\[
+ \det(T)^2\det(I_d-JH)=\det J\cdot\det(TJ^{-1}T-THT).
+\]
+The left side reduces to zero under the integrality hypothesis, whereas the right side is nonzero modulo $\rho$ if both parity blocks are nonsingular over $\F_p(z)$. This proves the criterion. On a progression the coefficient matrix of $z$ is the rising factorial matrix in the proof of Proposition~\ref{twoslope}, with nonzero determinant. This also proves the last assertion.
+\end{proof}
+
+\begin{proposition}\label{onegaphankel}
+Suppose $r$ moves $m$ points in exactly two cycles. On the moved set interpolate a function equal to $1$ on one cycle and $0$ on the other by a polynomial of degree $g<m$. If $V(r)$ has finite order, then
+\[
+                    g\equiv m\pmod4.
+\]
+In particular both cycles have length at most $m-4$.
+\end{proposition}
+\begin{proof}
+A polynomial of degree below $m$ is constant on each cycle precisely when it belongs to the span of $1$ and the interpolant. Thus the pivot degrees are $1,\ldots,m-1$ with just $g$ missing. Each cycle has length at most $g$, by subtracting its value from the interpolant.
+
+We show that the parity block of the resolvent corresponding to the gap is generically invertible unless $g\equiv m\pmod4$. The other block is invertible by the consecutive-index computation. Write $g=c+2h$ with $c\in\{1,2\}$, $M=m-c$, $n=\lceil M/2\rceil$ and $I=\{0,\ldots,n-1\}\setminus\{h\}$. Up to nonzero row, column and common factors, the block is
+\[
+ B_{ij}=[T^{M-i-j}](1-z\exp T)^{-1},\qquad i,j\in I.
+\]
+Here the series in $T$ are truncated after degree $M$. Passing from the finite sum in $F$ to the infinite series multiplies all entries by $(1-z^p)^{-1}$ in $\F_p[[z]]$ since $m-k>0$ for these indices. Indeed
+$(2k)!/k!=(-4)^k m!/(m-k)!$ in $\F_p$, and the coefficient of $T^{m-k}$ in the resolvent series is $\sum_{l\ge1}l^{m-k}z^l/(m-k)!$.
+
+Put $J=\{h\}\cup\{n,\ldots,M\}$. By Jacobi's complementary minor identity applied to the lower triangular Toeplitz matrix of $(1-z\exp T)^{-1}$, the determinant of $B$ vanishes identically precisely when the following determinant does:
+\[
+ D(q)=\det\left(\frac1{(i+j-M)!}-q\,\mathbf1_{i+j=M}\right)_{i,j\in J},\qquad q=z^{-1},
+\]
+with negative factorial indices giving zero. Indeed the row and column sets before taking the complement are $M-I$ and $I$ and the inverse has symbol $1-z\exp T$.
+
+Let $A$ be the constant block on indices $n,\ldots,M$, $y=M-h$, $v_i=1/(i-y)!$, $u=A^{-1}v$. Multiplying row $i$ of $A$ by $i!$ gives evaluations of the falling factorials $X^{\underline{M-j}}$ at $i=n,\ldots,M$, so $A$ is invertible. The vector $u$ gives the expansion in this basis of the interpolation of $X^{\underline y}$ on those points. In particular, with $k=M-2h$, $L=M-n-h$, we get
+\[
+ u_y=\frac{y!}{h!}\sum_{t=0}^L\binom n{k-t}\binom{-n}t
+     =\frac{y!}{h!}\frac{(k-L)(n+L)}{kn}\binom n{k-L}\binom{-n}L\ne0.
+\]
+For the first identity expand $\binom Xy$ in $\binom{X-n}j$, discard $j>M-n$, then re-expand in $\binom Xh$. For the second, if $V_t=\binom n{k-t}\binom{-n}t$, the difference of successive values of $-t(n-k+t)V_t/(kn)$ is $V_t$. All factors in the displayed product are nonzero modulo $p$.
+
+When $M=2n-1$ the only entries involving $q$ are at $(h,y)$ and $(y,h)$. The coefficient of $q$ in $D(q)/\det A$ is $2u_y\ne0$. When $M=2n$ one more entry at $(n,n)$ is changed. If $D(0)=0$, the kernel vector with first coordinate $1$ is $(1,-u)^t$, and the coefficient of $q$ in $D(q)/\det A$ is now $2u_y-u_n^2$ by the cofactor formula. Here $L=n-h$, so interpolation in the top degree gives $u_n=y!/(L!h!)$ and the product above simplifies to $2u_y=(-1)^L u_n^2$. Thus identically vanishing determinant requires $L$ even, or $m-g=2L\equiv0\pmod4$.
+\end{proof}
+
+\subsection*{A finite set of primes for every fixed pattern of gaps}
+
+A singular parity block in Theorem~\ref{resolvent} imposes a divisibility condition involving only the distances of the omitted degrees from $m$. The integer in this condition can be computed without knowing the prime. This also gives a lower bound on how far the omissions must extend.
+
+Use $c=1,2$ for the odd and even blocks. Put
+\[
+ M=m-c=2n-e,\qquad e\in\{0,1\},\qquad N=n-e,\qquad
+ \nu=(2e-2c-1)/4.
+\]
+Thus $n=\lceil M/2\rceil$ and $n\equiv\nu\pmod p$. List the omissions in the block as $g=m+e-2a$, with $a$ in a set $A\subseteq\{1,\ldots,n\}$. Define, over the rationals,
+\[
+ L_{ab}=\sum_{k=0}^{\min(a,b)-1}
+ \binom{a-1-\nu}{a-1-k}\binom{b+\nu-e}{b-1-k},\qquad
+ D_{c,e}(A)=\det\big(8^{a+b-2}L_{ab}\big)_{a,b\in A}.
+\]
+The empty determinant is one.
+
+\begin{theorem}\label{gapinteger}
+Suppose $r$ moves exactly $m$ points and $V(r)$ has finite order. For at least one parity block, $A$ is nonempty and
+\[
+              p\mid D_{c,e}(A),\qquad
+        0<D_{c,e}(A)<2^{\sum_{a\in A}(8a-6)}.
+\]
+In particular, each fixed pattern of distances of the omissions from $m$ allows only finitely many primes. If $L$ is the largest such distance and $r$ has $s$ nontrivial cycles, then
+\[
+             \log_2 p<\min\{2L(L+1),\,4(s-1)L\}.
+\]
+\end{theorem}
+\begin{proof}
+Take a singular parity block. Its matrix of coefficients of $z$ must be singular as well. As in Proposition~\ref{onegaphankel}, put
+$I=\{0,\ldots,n-1\}\setminus\{n-a:a\in A\}$.
+The coefficient matrix is, up to nonzero row and column factors, $(1/(M-i-j)!)_{i,j\in I}$. Jacobi's identity on the lower triangular Toeplitz matrix of $\exp T$ shows that it is singular exactly when
+\[
+ \left(1/(i+j-M)!\right)_{i,j\in J},\qquad
+ J=\{n-a:a\in A\}\cup\{n,\ldots,M\},
+\]
+is singular. Indeed the inverse has symbol $\exp(-T)$ and its signs separate. Factorials of negative indices again give zero entries.
+
+The block indexed by $n,\ldots,M$ is invertible by falling factorial interpolation, and the block on the omitted indices is zero. To compute the Schur complement, fix $a\in A$ and let $U_a(X)$ be the interpolation polynomial of degree at most $N$ for $X^{\underline{N+a}}$ on $n,\ldots,M$. The entry of the negative Schur complement at $n-a,n-b$ is
+$U_a(n-b)/(n-b)!$. Indeed multiplying the lower block on row $i$ by $i!$ makes its column $j$ the evaluation of $X^{\underline{M-j}}$, and the same formula recovers the entry on row $n-b$. Expanding in $\binom{X-n}{j}$ gives
+\[
+ U_a(X)=(N+a)!\sum_{j=0}^N\binom n{N+a-j}\binom{X-n}j.
+\]
+The full sum through $N+a$ vanishes at $X=n-b$. Subtracting the omitted terms and reducing $n$ to $\nu$ therefore leaves, up to invertible row and column factors,
+\[
+ \sum_{j=1}^{a}(-1)^{a-j}\binom{\nu}{a-j}
+                          \binom{b+\nu-e+j-1}{b-1}.
+\]
+Its generating function in $x^{a-1}y^{b-1}$ is
+$(1-x)^\nu(1-y)^{-\nu+e-1}/(1-x-y)$. Expanding
+\[
+ \frac1{1-x-y}=\sum_{k\ge0}\frac{x^ky^k}{(1-x)^{k+1}(1-y)^{k+1}}
+\]
+identifies the entries with $L_{ab}$. The identities hold over the rationals and all coefficients used here can be reduced modulo $p$.
+
+For $u$ with denominator dividing four, $8^k\binom uk$ is integral. For each odd prime power the numerator contains at least as many multiples as $k!$ after clearing the factors of four. At two use $v_2(k!)\le k$. Hence $D_{c,e}(A)$ is an integer. To prove positivity remove the positive row and column factors $(1-\nu)_{a-1}$ and $(2+\nu-e)_{b-1}$, respectively. The remaining matrix is the Gram matrix of the independent vectors
+\[
+     \left(\frac{1}{(a-1-k)!\sqrt{(1-\nu)_k(2+\nu-e)_k}}\right)_{k\ge0},
+      \qquad a\in A,
+\]
+using rising factorials and zero entries for $k\ge a$. The parameters in the square root are positive for all four choices of $c,e$. For the diagonal, each product of binomial coefficients of degree $j$ is bounded by $\binom aj^2$, by applying the arithmetic-geometric mean inequality factor by factor. Thus $L_{aa}<4^a$. Hadamard's inequality on the scaled Gram matrix proves the stated bound.
+
+Finally $8a-6\le4(m-g)-2$, the number of omissions is $s-1$, and in the selected parity the sum of the distances is at most the sum of all integers from $1$ to $L$. These observations give both logarithmic bounds.
+\end{proof}
+
+\begin{corollary}\label{longcycles}
+If exactly two nontrivial cycles move $m$ points in total and $V(r)$ has finite order, both cycles have length at least $12$.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{onegaphankel} the unique omission $g$ has $m-g$ a positive multiple of four, and each cycle has length at most $g$. Thus $e=0$, $a=(m-g)/2$, and $p\equiv3\pmod4$ for $c=1$, $p\equiv1\pmod4$ for $c=2$. The odd parts of the integer determinants for $a=2,4$ are
+\[
+ \begin{array}{c|rr}
+ c&a=2&a=4\\ \midrule
+ 1&3\cdot17&7\cdot85\,717\\
+ 2&43&3\cdot5\cdot7\cdot5\,059
+ \end{array}
+\]
+as checked by direct substitution and trial division. In all four entries no prime divisor with the required congruence is large enough for $g\ge m/2$. Thus $m-g\ge12$, and the bound follows.
+\end{proof}
+
+\begin{corollary}\label{gapdensity}
+For any fixed $0<\varepsilon<1$, at a set of primes of relative density one, every possible solution moving $m$ points satisfies
+\[
+                    L>(2-\varepsilon)\log_2 p.
+\]
+For each fixed $s\ge2$, on restricting to at most $s$ nontrivial cycles the lower bound can be replaced by $p^{1/s-\varepsilon}$. If $b$ is the largest nontrivial cycle length, then $m-b\ge L$ at every prime. In particular, for two cycles the shorter length must exceed $p^{1/2-\varepsilon}$ at a set of primes of relative density one.
+\end{corollary}
+\begin{proof}
+It suffices to consider arbitrarily small positive $\varepsilon$. For $L\le B$, each singular block is among at most $4\cdot 2^{\lceil B/2\rceil}$ possible choices of $c,e,A$. Each corresponding positive integer in Theorem~\ref{gapinteger} has $O(B^2)$ distinct prime divisors. With at most $s$ cycles there are $O_s(B^{s-1})$ choices, each accounting for $O_s(B)$ prime divisors. Thus the two bounds for the number of exceptional primes are $O(B^2 2^{B/2})$ and $O_s(B^s)$, respectively. To count primes through $X$, take $B=(2-\varepsilon)\log_2 X$ or $B=X^{1/s-\varepsilon}$, respectively. Both counts are $o(X/\log X)$, and the result follows from the prime number theorem. The first omitted degree is $g=m-L$. A monic polynomial of degree $g$ constant on each cycle has at most $g$ roots after one subtracts the value on the largest cycle. Thus $b\le g$, as asserted.
+\end{proof}
+
+\subsection*{Testing all primes for a prescribed range of gaps}
+
+One can keep the spectral parameter in the previous calculation. This gives a test over the rationals whose cost for a given set of distances is independent of the prime.
+
+\begin{proposition}\label{finiteexceptions}
+Under the assumptions of Theorem~\ref{gapinteger}, some omission has distance at least $12$ from $m$, except possibly at $p=5449$. At that prime, if all distances are below $12$, the even omissions must have distances exactly $4$ and $8$.
+\end{proposition}
+\begin{proof}
+Use the same $c,e,n,N,\nu,A$ and write $P_{ab}=\prod_{j=1-a}^{b-e}(\nu+j)$. For $a,b\in A$ form the following rational functions of $t$:
+\begin{align*}
+ X_{ab}&=(-1)^{a+1}L_{ab}/P_{ab},\\
+ Y_{ab}&=\frac1{a+b-e}\left(
+ \frac{(-1)^{b-e}}{(a-1)!(b-e)!}+\frac{(-1)^{a-e}}{(b-1)!(a-e)!}\right),\\
+ Z_{ab}&=\frac{1}{P_{ba}}\sum_{j=e}^a(-1)^{j-b}\binom{\nu-j}{b-e}\binom{-\nu}{a-j},\\
+ B_{ab}(t)&=X_{ab}-tY_{ab}+t^2Z_{ab}
+ +(1-e)\frac{t(1-(-1)^at)(1-(-1)^bt)}{(1-t)a!b!}.
+\end{align*}
+We claim that for a singular block the determinant of $B(t)$ vanishes identically modulo $p$.
+
+Indeed, in the complementary matrix of Theorem~\ref{gapinteger}, the resolvent replaces $1/(i+j-M)!$ by $1/(i+j-M)!-q\mathbf1_{i+j=M}$, with $q=(-1)^Nt$. Write $U$ for the unperturbed high block on $n,\ldots,M$, $v_a$ for the column on this block paired with $n-a$, and $e_i$ for its standard coordinate at $i$. The column changes to $v_a-qe_{N+a}$. When $e=0$ the high block also changes to $U-qe_ne_n^t$. Put $W_a=(N+a)!/(n-a)!$. The negative Schur complement, multiplied in entry $(a,b)$ by $(-1)^N/(W_aW_b)$, reduces to $B_{ab}(t)$.
+
+Here are details of the entries. The constant part follows from $U_a(n-b)$ in the proof of Theorem~\ref{gapinteger}. The coefficient of $X^{\underline{n-b}}$ in $U_a(X)$ is
+\[
+ (U^{-1}v_a)_{N+b}=\frac{(-1)^{b-e} W_aW_b}{(a-1)!(b-e)!(a+b-e)}.
+\]
+To see this expand the interpolation sum first in $\binom{X-n}{j}$ and then in $\binom X{n-b}$. The remaining sum is
+$\sum_{j=0}^{b-e}\binom n{a+b-e-j}\binom{-n}j$, evaluated by the telescoping formula in Proposition~\ref{onegaphankel}. This proves the two linear terms. For the inverse entry at $(N+a,N+b)$ interpolate the value $(N+b)!$ at $N+b$ and zero at the other high nodes. Its polynomial is
+\[
+ (N+b)!\sum_{l=b-e}^N (-1)^{l-b+e}\binom l{b-e}\binom{X-n}l.
+\]
+Taking the coefficient of $X^{\underline{n-a}}$ and putting $j=n-l$ gives the displayed $Z_{ab}$ after scaling. Finally, if $e=0$, the same expansions give
+\[
+ (U^{-1})_{nn}=(-1)^n,\quad
+ (U^{-1})_{n,n+a}=(-1)^{n-a}W_a/a!,\quad
+ (U^{-1}v_a)_n=W_a/a!.
+\]
+The rank one inverse formula now gives the last term of $B_{ab}$. This proves the claim.
+
+Suppose every distance is below $12$. For each $c,e$ we enumerate all nonempty subsets of $1\le a\le 5+e$. For each subset we take the gcd of the numerators of $\det B(-j)$ over $0\le j\le 2|A|+1$. The first numerator is nonzero by positivity in Theorem~\ref{gapinteger}. Only primes $p>2(2\max A-e+c)$ with $\lfloor p/2\rfloor-c\equiv e\pmod2$ are possible, since $m\ge 2\max A-e+c$. At these primes the denominators are units, including $1+j$, using the absence of omissions in degrees one and two. After removing all prime factors up to $2(2\max A-e+c)$, the only remaining integers greater than one are as follows.
+\[
+\begin{array}{cc|c|r}
+ c&e&\text{distances}&\text{remaining integer}\\ \midrule
+ 1&0&4&17\\
+ 1&0&8&85717\\
+ 1&0&4,8&73\cdot1129\\
+ 2&0&4&43\\
+ 2&0&8&5059\\
+ 2&0&4,8&5449
+\end{array}
+\]
+The computations are reproduced by \texttt{gaps/atlas.py}. Only $5449$ has the correct congruence in its row. This is an exception to the obstruction, with no assertion of existence.
+\end{proof}
+
+\begin{corollary}\label{sparsefinite}
+For every prime $5\le p\le59$ and also for $67,79,83$, every nonaffine $r$ giving finite order has exactly one fixed point. For the other primes through $101$ the branch with $m$ moved points requires one of the following omissions in $D$. Each set lists \emph{all} missing degrees of the indicated parity.
+\[
+\begin{array}{rcl}
+p&\text{Parity}&\text{Missing degrees}\\ \midrule
+61&\text{even}&18,22,26\\
+71&\text{odd}&19,23\\
+73&\text{even}&16,28,32\\
+89&\text{even}&24,36,40\\
+97&\text{even}&16,20,24,28,32,40,44\ \text{ or }\ 24,28,36,44\\
+101&\text{even}&34,42,46
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+By the first trace test it suffices to treat $l=m$. There are no transpositions since each nonzero squared displacement occurs just once. Every nontrivial cycle therefore has length at least three, so degrees $1,2$ when present cannot be omitted. We may also discard omissions inconsistent with closure under positive multiples within the parity block.
+
+The program \texttt{support/certify.cpp} visits every subset of each parity in $[1,m-1]$. It first tests the coefficient matrix of $z$ in $F$. For a singular matrix and admissible omissions it tests $F(t)$ at integers $1\le t\le\min(23,p-1)$ until an invertible matrix is found. A single successful test certifies a nonzero polynomial determinant. For example, at $59$ the two blocks have $16\,384$ index subsets each. Only $22$ odd subsets and $13$ even subsets require the evaluation step, which resolves all of them. The table lists the subsets for which neither test provided a witness. It asserts no existence of permutations realizing them.
+\end{proof}
+
+\section{Second traces, spectra and cycle lengths}\label{sec:cycles}
+
+The support test is strongest when many points are fixed. The second trace also detects short cycles in the other branch. We begin with the case in which $-1$ is a nonsquare.
+
+Let $p\equiv3\pmod4$, $p\ge7$, and put $G=\sum_x w^{x^2}$ and $W=V(r)/\gamma=K/G$, where $K=\sqrt p\,V(r)$ and $\gamma=G/\sqrt p$. Thus $G^2=-p$ and $W\mathbf1=\mathbf1$. Use $c_s$ for the ordered second trace counts of Section~\ref{sec:traces}.
+
+\begin{proposition}\label{nonsplitbins}
+Let $p\ge7$, $p\equiv3\pmod4$. Assume that the first two normalized traces are algebraic integers.
+\begin{enumerate}
+\item If $r$ has one fixed point, either $r$ is an involution or $r$ has no transposition in its cycle decomposition. In the second case $c_0=1$ and $c_s=p+1$ for $s\ne0$.
+\item If $r$ moves $m$ points, then $c_s=m+1+p$ for $s\in 2R_+$ and $c_s=m+1$ otherwise.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Anisotropy of $X^2+Y^2$ gives $c_0=\#\mathrm{Fix}(r^2)$. Interchanging the two indices pairs the off-diagonal terms, so $c_s\equiv n_{s/2}\pmod 2$. All counts agree modulo $p$. In the first case $c_0$ is odd. If $c_0=p$ we have an involution, while for $c_0<p$ the other counts are even and hence at least $c_0+p$. Their total together with $c_0$ is $p^2$, forcing $c_0=1$ and equality throughout. In the second case a transposition would repeat a nonzero squared displacement, so $c_0=m+1$ is even. Exactly the $m$ bins in $2R_+$ are odd. Their lower bound $m+1+p$ and the lower bound $m+1$ elsewhere already sum to $p^2$.
+\end{proof}
+
+\begin{theorem}\label{nonsplitspectrum}
+Suppose $p\equiv3\pmod4$ and $V(r)$ has finite order. Consider either of the following cases and define $S$ accordingly.
+\[
+S=\begin{cases}
+\{0\},&\text{$r$ has one fixed point and is not an involution},\\
+\{0\}\cup R_-,&\text{$r$ moves $m$ points}.
+\end{cases}
+\]
+Every eigenvalue of $W$ is uniquely $w^b\eta$ with $b\in\F_p$ and $\eta$ of order prime to $p$. For each $b$, collect these $\eta$ with multiplicities in $E_b$. Then
+\[
+ \sum_{\eta\in E_b}\eta=\sum_{\eta\in E_b}\eta^2=\mathbf1_S(b).
+\]
+In particular, if $r$ moves $m$ points, then the period is divisible by $p$ and at least $m+1-\lfloor m/5\rfloor$ distinct $p$th roots of unity are eigenvalues of $W$.
+\end{theorem}
+\begin{proof}
+In the first case $Tr(W)=Tr(W^2)=1$ by the displacement counts and Proposition~\ref{nonsplitbins}. In the second case
+\[
+ Tr(W)=\frac{p+G}{2G}=\frac{1-G}{2},\qquad Tr(W^2)=-\sum_{s\in R_+}w^{2s}.
+\]
+Thus in both cases $Tr(W^j)=\sum_{b\in S} w^{jb}$ for $j=1,2$.
+
+The characteristic polynomial over $\Q(w)$ has the root $1$. A root of unity of order divisible by $p^2$ generates over $\Q(w)$ an extension of degree at least $p$, since its powers include a primitive $p^2$th root. This proves the asserted decomposition. Every $E_b$ is a union of full cyclotomic orbits, with multiplicities, since automorphisms fixing $w$ act on roots of order coprime to $p$ through their full Galois group. Hence the sums $t_b=\sum_{E_b}\eta$ and $u_b=\sum_{E_b}\eta^2$ are integers with $u_b\equiv t_b^2\equiv t_b\pmod 2$.
+
+The unique rational relation up to scale among the $p$th roots now gives $t_b=\mathbf1_S(b)+c$ and $u_b=\mathbf1_S(b)+d$. The bounds $\sum_b|t_b|,\sum_b|u_b|\le p$ give $c,d\in\{-1,0\}$, and parity gives $c=d$. If both are $-1$, every $b\notin S$ needs at least two roots, since one root cannot have both first and second powers equal to $-1$. Also $E_0$ contains $1$ and has both sums zero, requiring at least three roots. This gives at least $2m+3>p$ roots, a contradiction.
+
+For $b\in S$, either $1\in E_b$ or $|E_b|\ge6$. Indeed, with at most five roots and no $1$, possible orbit orders are $2,3,4,5,6,8,10,12$, by Euler's totient formula. Their respective contributions to $(t_b,u_b)$ are
+\[
+ (-1,1),\ (-1,-1),\ (0,-2),\ (-1,-1),\ (1,-1),\ (0,0),\ (1,-1),\ (0,2).
+\]
+Only the last has positive sum of coordinates, and after its four roots at most one root remains, which cannot supply first coordinate $1$. When $r$ moves $m$ points, allocating at least one root to each of the $m+1$ indices in $S$ leaves only $m$ extra roots. The bound follows, and a nonzero $b\in S$ forces a factor $p$ in the period, since $\gamma^4=1$.
+\end{proof}
+
+\subsection*{Involutions and transpositions}
+
+\begin{theorem}\label{allinvolutions}
+Let $p\ge5$ be prime and $r^2=1$ under composition. If the first two power traces of $V(r)$ are algebraic integers, then $r$ is the identity or $r(x)=b-x$. Both alternatives give finite order.
+\end{theorem}
+\begin{proof}
+Assume $r$ is nonidentity. The branch with $m$ moved points in Lemma~\ref{displacements} cannot have a transposition, since it would repeat a nonzero squared displacement. A translation of order dividing two is the identity. Hence $r$ has a unique fixed point and $m$ transpositions, whose squared displacements exhaust $R_+$ once each.
+
+Substitute $j=r(y)$ in the second trace. Its bins $c_s$ now count ordered pairs at squared distance
+\[
+                  (x-y)^2+(r(x)-r(y))^2=s
+\]
+on the graph. On unordered pairs of distinct points, simultaneous application of $r$ preserves this distance. The only fixed unordered pairs are the transpositions, with distances exhausting $2R_+$. Consequently
+\[
+      c_0\ge p,\quad c_0\equiv p\pmod4,\qquad
+      c_s\equiv 2\mathbf1_{2R_+}(s)\pmod4\quad(s\ne0).
+\]
+This includes the case where the distance form is isotropic. The $c_s$ agree modulo $p$. Let $a$ be the even representative in $[0,2p)$ of their common residue. Then $c_0=p+a+2p t_0$ and $c_s=a+2p t_s$ for $s\ne0$, with all $t_s\ge0$. The nonzero indices split into two sets of size $m$ according to the parity of $t_s$. Hence
+\[
+             p^2=p+pa+2p\sum_s t_s\ge p+pa+2pm .
+\]
+Thus $a=0$, $c_0=p$, and the only nonzero distances are in $2R_+$.
+
+Every determined slope $t$ therefore satisfies $1+t^2\in 2R_+$. There are at most $m+1$ such field elements since $\sum_t\chi(1+t^2)=-1$, by counting $(z-t)(z+t)=1$. On the other hand if $r$ is nonaffine, Theorem~\ref{centers} and its proof give a nonzero polynomial $F_{\delta_*}(U)$ of degree at most $m-1$ with zero constant term. Each missing nonzero slope $t$ gives a root $1/t$ since $x-r(x)/t$ permutes the field. Hence at least $p-1-(m-2)=m+2$ slopes occur. This contradiction proves that $r$ is affine. The converse follows from Proposition~\ref{baff}.
+\end{proof}
+
+\begin{corollary}\label{notranspositions}
+For $p\equiv3\pmod4$, $p\ge7$, a permutation with a transposition and integral first two power traces is a reflection. In particular no nonaffine finite order example has a transposition.
+\end{corollary}
+\begin{proof}
+The first trace forces one fixed point in the presence of a transposition. Apply Proposition~\ref{nonsplitbins} and Theorem~\ref{allinvolutions}.
+\end{proof}
+
+\begin{corollary}\label{permutationperiod}
+Let $p\equiv3\pmod4$, $p\ge7$. A permutation of order a power of two gives finite order exactly for the identity and the affine reflections. More generally, if a nonaffine $r$ gives finite order, the set of divisors at least three of its permutation order must generate either $p-1$ or $(p-1)/2$ under addition. At $23$ its permutation order is at least $11$.
+\end{corollary}
+\begin{proof}
+The number of moved points must be $2m$ or $m$, with all nontrivial cycles of length at least three. For a power of two every such length is divisible by four, whereas $m$ is odd. At $23$ we need a sum of $22$ by Proposition~\ref{bist23}. Among permutation orders less than $11$, powers of two were just excluded, and in each remaining case the allowed lengths share one of the factors $3,5,7$.
+\end{proof}
+
+\begin{proposition}\label{reversed23}
+Suppose $p\equiv3\pmod4$, $p\ge7$, and a nonaffine $r$ of finite order in the sense of $V(r)$ has just the fixed point zero. If $s(x)=-r(x)$ is an involution, its only fixed point is zero. On the $m$ transpositions $\{x,y\}$ of $s$ the two quantities
+\[
+                 (x+y)^2,\qquad (x^2+y^2)/2
+\]
+each run once through the nonzero squares.
+\end{proposition}
+\begin{proof}
+A transposition of $s$ contributes twice the same displacement of $r$. Thus any nonzero fixed point $x$ of $s$ must be accompanied by $-x$ to give the second occurrence of the displacement $2x$ up to sign. This would give a transposition of $r$, contrary to Corollary~\ref{notranspositions}. The first assertion about squares follows from the first trace. Substituting $j=s(y)$, the second trace bins count
+\[
+                         (x+y)^2+(s(x)+s(y))^2.
+\]
+On ordered pairs the commuting involutions given by interchange and simultaneous application of $s$ have orbits of size four, except at the origin, along $y=x$, and along $y=s(x)$. For each transposition $\{x,y\}$ the last two families contribute two occurrences each, at $4(x^2+y^2)$ and $2(x+y)^2$, respectively. By Proposition~\ref{nonsplitbins} every nonzero bin has size $p+1$, divisible by four. Hence the first family of $m$ contributions must cover the $m$ indices in $2R_+$ exactly once. This proves the second assertion.
+\end{proof}
+
+Together with Theorems~\ref{allminors}, \ref{bistodegree} and~\ref{allinvolutions}, Corollary~\ref{notranspositions} completes Theorem~\ref{introstruct}.
+
+\subsection*{The split second trace}
+
+We give the counterpart in characteristic $p\equiv1\pmod4$ for permutations with a unique fixed point. Write $W=V(r)/\gamma$ as before, so now $G^2=p$. Use $c_s$ for the second trace bins and $E_b$ for the prime-to-$p$ factors of the eigenvalues of $W$.
+
+\begin{proposition}\label{splitsecond}
+Suppose $p\equiv1\pmod4$ and $V(r)$ has finite order with $r$ having just one fixed point. For every $b$ we have $\sum_{\eta\in E_b}\eta=\mathbf1_{b=0}$. Exactly one of the following alternatives holds.
+\begin{enumerate}
+\item $c_0=1$, $c_s=p+1$ for $s\ne0$, and $\sum_{\eta\in E_b}\eta^2=-\mathbf1_{b=0}$.
+\item For an even integer $0\le a\le p-1$ and integers $t_s\ge0$,
+\[
+     c_s=a+p\mathbf1_{s=0}+2pt_s,\qquad
+     \sum_s t_s=m-a/2,\qquad
+     \sum_{\eta\in E_b}\eta^2=\mathbf1_{b=0}+2t_{2b}.
+\]
+If $a=0$, then $W^{2p}=I$ and $r$ is an even permutation.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The cyclotomic orbit argument in Theorem~\ref{nonsplitspectrum} applies since $1$ is an eigenvalue and the characteristic polynomial is over $\Q(w)$. The first trace gives $Tr(W)=1$, so the first sums are $\mathbf1_{b=0}$ up to a common integer. The only other choice compatible with dimension is a shift by $-1$. It would require at least one root at each nonzero index, and at least two at zero since $1$ is present, which is impossible.
+
+The counts $c_s$ are congruent modulo $p$, odd at zero and even elsewhere. If $c_0<p$, all other counts are at least $p+c_0$ and their sum forces the first alternative. If $c_0\ge p$, take $a$ to be the common even representative modulo $p$ in $[0,2p)$. The formula for the counts follows by parity and summation. Dividing the corresponding sums of powers of $w$ by $p$ gives the stated second sums up to a common integer. The shift is even by parity of the two power sums. The total of the actual second sums is strictly greater than $-p$ and at most $p$, since $1$ occurs. This forces shift zero in both cases.
+
+For $a=0$ the total is $p$, whence every $\eta^2=1$. Since the first sums total $1$, there are exactly $m$ negative signs. The circulant $V(\operatorname{id})/\gamma$ for the identity permutation has determinant one by the Fourier calculation and $\sum_t t^2=0$ in $\F_p$. Comparing determinants gives $\operatorname{sgn}(r)=(-1)^m=1$.
+\end{proof}
+
+\section{Small and large mixed degrees}\label{sec:degrees}
+
+We turn back to the matrix in Lemma~\ref{gaussblock}. Its two parity classes give restrictions at small mixed degree. At the other end of the range the geometry of the graph limits the first nonzero layer.
+
+Write $I=\delta_*$ and $k=\lfloor I/2\rfloor$. Call the two parts of $S$ its subsets of odd and even indices.
+
+\begin{theorem}\label{smallindexuniform}
+Let $r$ be nonaffine and assume either that $I$ is even or that the two parts of $S$ have equal size. If $V(r)$ has finite order, then
+\[
+        p\le k!\,2^{k(k-1)/2}(2I)^{\lfloor k^2/4\rfloor}.
+\]
+In all characteristics, if at least one nonempty part of $S$ is an arithmetic progression of step two, including a singleton, then under the same parity hypothesis $s_1=I/2$ and $V(r)$ has infinite order.
+\end{theorem}
+
+\begin{proof}
+Use $h_{2t}=(2t)!/t!$ and $h_{2t+1}=0$. Up to unit row and column factors the nonzero blocks in Lemma~\ref{gaussblock} are
+\[
+            (h_{I-a+b})_{a\in R,\,b\in C},
+\]
+where $R,C$ are the same part for even $I$ and opposite parts for odd $I$. In the latter case the two blocks lie off the diagonal. By hypothesis each nonempty block is square, of size $l\le k$. All subscripts are below $p$ by Theorem~\ref{centers}.
+
+Order the row degrees $x_i=I-a_i$ and the column degrees $b_j$ increasingly. They have a common parity $c\in\{0,1\}$. Over the rationals the determinant is strictly positive. Indeed, with $u_i=(x_i-c)/2$ and $v_j=(b_j-c)/2$, the identity $h_{2t}=4^t\Gamma(t+1/2)/\sqrt\pi$ turns it up to positive factors into
+\[
+ \int_{0<t_1<\cdots<t_l}
+ \det(t_j^{u_i})_{i,j}\det(t_j^{v_i})_{i,j}
+ \prod_{j=1}^l t_j^{c-1/2}e^{-t_j}\,dt_j.
+\]
+This follows by expanding the determinants and using symmetry. Each determinant is positive on the integration domain. It cannot vanish by Descartes' rule of signs, and its sign follows by taking $t_j=L^j$ for $L$ sufficiently large.
+
+Factor $h_{x_i+b_1}$ out of row $i$ and $2^{d_j}$ out of column $j$, where $d_j=(b_j-b_1)/2$. The resulting entries are $P_{d_j}(x_i)$ with
+\[
+ P_d(X)=\prod_{\nu=0}^{d-1}(X+b_1+1+2\nu),\qquad
+ 0\le d_1<\cdots<d_l\le k-1.
+\]
+All factors removed are units modulo $p$. Divide the determinant by the Vandermonde in the $x_i$, also a unit. This gives a positive integer $D$, since the alternating integer polynomial is divisible by the Vandermonde over the integers. For consecutive $d_j$ the quotient is one by monicity. The same argument applies after transposing if the row degrees are consecutive within their parity. Thus a progression gives an invertible diagonal block for even $I$, and makes both off-diagonal blocks invertible for odd $I$. This proves the second assertion.
+
+In general the quotient is the determinant of the divided differences $P_{d_j}[x_1,\ldots,x_i]$, by Newton interpolation. By the mean value theorem each entry is at most
+\[
+          \binom{d_j}{i-1}(2I)^{d_j-i+1}
+\]
+in absolute value, and is zero if $d_j<i-1$. Indeed the derivative divided by $(i-1)!$ is a sum of products of the remaining linear factors, each bounded by $2I$ throughout the interpolation interval. Since $\sum_j d_j-\binom l2\le l(k-l)$, expansion gives
+\[
+      1\le D\le l!\,2^{\sum_j d_j}(2I)^{l(k-l)}
+           \le k!\,2^{\binom k2}(2I)^{\lfloor k^2/4\rfloor}.
+\]
+Finite order requires nilpotence in Lemma~\ref{gaussblock}, so at least one nonempty block must be singular modulo $p$. Its $D$ is divisible by $p$, proving the bound.
+\end{proof}
+
+In particular, along any sequence of such finite order examples with $p\to\infty$,
+\[
+             I\ge (4\sqrt2-o(1))\sqrt{\frac{\log p}{\log\log p}},
+\]
+since $\log p\le (I^2/16)\log I+O(I^2)$. The parity hypothesis holds whenever $r$ is odd after independent translations. It also holds whenever the graph is invariant under a map $(x,y)\mapsto(ay+b,cx+d)$ with $ac\ne0$. Indeed the binomial formula on the first nonzero degree gives $S=I-S$ in the latter case.
+
+\subsection*{High mixed degree and the remaining case at twenty-three}
+
+The first nonzero total degree $\delta_*$ is the index $I(r)$ of Ball and G\'acs \cite{ballgacs}. We give the permutation case of their conic argument, retaining a parity refinement at the boundary.
+
+\begin{theorem}\label{largeindex}
+Let $p\ge23$, let $r$ be nonaffine, write $I=\delta_*=2s+1+\epsilon$ with $\epsilon\in\{0,1\}$ and suppose $3I>p+2+\epsilon$. There are $a,b\in\F_p$ and distinct nonzero $u,v$ of the same quadratic character such that
+\[
+ r(a)=b,\qquad r(a+x)=
+ \begin{cases}
+ b+ux & x\in R_+,\\
+ b+vx & x\in R_- .
+ \end{cases}
+\]
+In particular $I=m$. For $p\le4093$ the least slope is $m/2$, and the same holds without this numerical bound if $e=\operatorname{ord}(u/v)$ is even or $m/e\le2$.
+\end{theorem}
+\begin{proof}
+There is a line containing three graph points. Otherwise the $p-1$ lines from each point to the others have all $p-1$ nonzero slopes, so any one of those slopes pairs the $p$ points without a fixed point. By \cite[Theorem 2.4]{ballgacs} with $t=3$ this line contains at least $I$ graph points. Indeed the required inequality is $I>(p-1-2\epsilon)/3+1+\epsilon$, and $s\ge(p-2)/6>\sqrt{p-1}-11/8$ for $p\ge23$.
+
+Subtract the line from $r$, obtaining $f$. The vanishing of moments of total degree below $I$ is unchanged. Write $f_j$ for the reduced polynomial of $f^j$ and $f=f_1$. Power sums give $\deg f_j\le p-1-I+j$ for $1\le j\le I$. Let $A,B$ have degrees at most $s-1,s-2$ respectively. The image of $(A,B)\mapsto Af-Bf_2$ has degree at most $p-s-2-\epsilon$. Two elements of this image have zero pairing under summation of their product, since each term before reduction has total degree at most $2s<I$. Every nonzero element has degree at least $I$ by its zeros. Two leading degrees adding to $p-1$ are impossible by the pairing, even for a degree paired with itself. Echelon reduction in the interval $[s+1+\epsilon,p-s-2-\epsilon]$ thus bounds the dimension by
+\[
+               (p-2s-3)/2-\epsilon<2s-1.
+\]
+We obtain a polynomial identity $Af=Bf_2$ with $A,B$ nonzero and coprime after cancellation.
+
+Put $d=\max(\deg B,\deg A-1)$ and $L=I-1-d$. For $1\le j\le L$ we have $Bf_{j+1}=Af_j$ first on field points and then as polynomials, by the degree bounds. Thus $f=B^L h$, $f_{L+1}=A^L h$. Every zero of $f$ in the field is a zero of $h$ by coprimality. Comparing degrees gives $Ld\le p-2I$. If $d\ge1$ then $d(I-1-d)\ge I-2>p-2I$, a contradiction. Therefore $f$ takes either zero or the value of a linear polynomial at each point.
+
+The graph is contained in two lines. Each line has at least $I$ points, since any line has at most $p-I$ by the degree bound on the difference. Both slopes are nonzero. The lines cannot be parallel, since after normalizing one to the identity the points using the other must be invariant under a nonzero translation by bijectivity. Translate the intersection to the origin and write $S,T$ for the subsets of $\F_p^\times$ using the two slopes $u,v$. The mixed moments with first exponent one give $\sum_{x\in S}x^j=0$ for $2\le j<I$, and the sum of the values of the permutation gives this also for $j=1$. The same holds for $T$. Hence $P_S(Z)=\prod_{x\in S}(1-xZ)$ and $P_T$ are both $1\bmod Z^I$ by Newton's identities. The product is $1-Z^{p-1}$. Since both degrees are at least $I$ and less than $2I$, one obtains $P_S+P_T=2$ and $(P_S-1)^2=Z^{p-1}$. This gives the two square classes. The character condition follows from bijectivity. Translations preserve the first nonzero moments and their degree, so Proposition~\ref{twoslope} and Corollary~\ref{twofinite} give the slope assertions by Lemma~\ref{gaussblock}.
+\end{proof}
+
+\begin{corollary}\label{oddindex23}
+At $p=23$ a nonaffine permutation giving finite order must have $\delta_*\in\{3,5,7\}$, and the numbers of odd and even indices in $S$ must be different. At $p=29$ it must have $\delta_*\in\{3,5,7,9\}$. In particular neither prime admits a nonaffine solution which is odd after independent translations.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{largeindex} leaves $\delta_*\le8$ at $23$ and $\delta_*\le10$ at $29$. For $d=\delta_*$ set $h_0=1$, $h_{2i}=(4i-2)h_{2i-2}$ and $h_{2i+1}=0$. Up to invertible row and column factors, the matrix of Lemma~\ref{gaussblock} is $(h_{d-i+j})_{i,j\in S}$. For even $d$ it splits by parity. Every nonempty parity block is nonsingular in these ranges. To record the small determinant check, let
+\[
+ A_p(d)=\prod_{\varnothing\ne T\subseteq\{1,3,\ldots,d-1\}}
+      \det(h_{d-i+j})_{i,j\in T}.
+\]
+The even index sets are also covered by shifting them by $-1$. For odd $d$, define $B_p(d)$ by the same product over nonempty subsets of $[1,d-1]$ having equal numbers of even and odd indices. Direct elimination gives
+\[
+ \begin{array}{c|rrrrr|rrr}
+ p&A_p(2)&A_p(4)&A_p(6)&A_p(8)&A_p(10)&B_p(3)&B_p(5)&B_p(7)\\ \hline
+ 23&2&22&22&16&-&22&8&17\\
+ 29&2&9&8&4&26&5&24&4
+ \end{array}
+\]
+These products can be reproduced with \texttt{index/check.py}. An invertible matrix in Lemma~\ref{gaussblock} gives a slope $d/2<m$, proving the claims on $d$ and $S$. Oddness after translations forces the first nonzero mixed degree to be even by pairing $x$ with $-x$.
+\end{proof}
+
+\begin{proposition}\label{stabilizer29}
+At $p=29$ a nonaffine $r$ for which $V(r)$ has finite order has a unique fixed point and trivial stabilizer under affine conjugation and inversion. Consequently
+\[
+               \#\mathcal R_{29}=812+1\,624q',\qquad q'\in\Z_{\ge0}.
+\]
+\end{proposition}
+\begin{proof}
+Place the unique fixed point at zero, using Corollary~\ref{sparsefinite}. A stabilizing affine map fixes zero and hence is a dilation. Suppose first $r(hx)=hr(x)$ with $h\ne1$. Changing variables in a nonzero moment of least total degree gives $h^{\delta_*}=1$. By Corollary~\ref{oddindex23}, only $\delta_*=7$ is possible and $h$ must have order seven.
+
+Let $H$ be the subgroup of order seven. There are four cosets in $\F_{29}^\times$. Choose a permutation of the cosets and specify the image of one representative per coset, extending by $r(tx)=tr(x)$ for $t\in H$. Of the $4!\,7^4=57\,624$ lists, $18\,472$ are nonaffine and have the first trace counts with one fixed point. Of these $32$ have congruent second trace bins. In eight cases all six mixed moments of total degree seven vanish, contradicting $\delta_*=7$. In the other $24$ cases all six are nonzero, contradicting the invertibility test for balanced support at degree seven in Corollary~\ref{oddindex23}.
+
+If conjugation by $h$ carries $r$ to its inverse, $h^2$ commutes with $r$, so $h=\pm1$. The graph is invariant under $(x,y)\mapsto(hy,hx)$. Since $I=\delta_*$ is odd we have $S=I-S$ with equal parity counts, leaving only $I=9$. In the determinant test at $9$, among the $\sum_{j=1}^4\binom4j^2=69$ balanced supports, the only singular case has odd part $\{1,5,7\}$ and even part $\{2,4,8\}$. For increasing indices the two off-diagonal determinants of $(h_{9-i+j})$ are $0,17$ respectively, where $h_i$ denotes the sequence of Corollary~\ref{oddindex23}.
+
+To test nilpotence, put $R=(1,5,7)$, $T=(8,4,2)$ in this order. Write $A=(h_{9-i+j})_{i\in R,j\in T}$ and $B=(h_{9-i+j})_{i\in T,j\in R}$. By diagonal similarity the matrix of Lemma~\ref{gaussblock} is $(h_{9-i+j})$ with column $j$ multiplied by
+\[
+             z_j=\frac{(-1)^j M_{j,9-j}}{j!(9-j)!}.
+\]
+The symmetry gives $z_{9-j}=-h z_j$. Divide by $z_1$ and write $D=\operatorname{diag}(1,u,v)$ for the normalized weights on $R$. Up to a nonzero scalar the first block of the square is $Q=ADBD$. For the $28^2$ pairs $u,v\ne0$ the two traces $Tr(Q),Tr(Q^2)$ never vanish simultaneously. This contradicts nilpotence. All three finite tests are given in \texttt{index/symmetry.py}. The orbit count now follows from the size $2\cdot29\cdot28$ of the acting group.
+\end{proof}
+
+\section{Invariant polynomials on the moved set}\label{sec:fibres}
+
+A different obstruction on the branch with $m$ moved points comes from the fibres of polynomials constant on cycles. Call such a polynomial invariant, so that $f(r(x))=f(x)$ for every $x$. This is an identity of functions. Each omission gives an invariant polynomial.
+
+\begin{theorem}\label{fourfibres}
+Suppose $r$ moves exactly $m$ points and $V(r)$ has finite order. Let $f$ be invariant of degree $4\le d<p$. Assume that
+\[
+             (f(X)-f(Y))/(X-Y)
+\]
+is absolutely irreducible and the cover of the unramified values of $f$ by ordered quadruples of distinct preimages has an absolutely irreducible component defined over $\F_p$. Put $D=d(d-1)(d-2)(d-3)$. Then
+\[
+ p+1\le dD+2(d-1)(d-2)
+ +\big(2+(d-2)D+(d-1)(d-2)^2(d-3)\big)\sqrt p .
+\]
+In particular $d>p^{1/10}$. The cover hypothesis holds if $\gcd(d,p-1)\ge4$. Both hypotheses hold if the geometric monodromy is four-transitive.
+\end{theorem}
+\begin{proof}
+Write $q_t=\# f^{-1}(t)(\F_p)$, and let $b_t$ count the moved points in that fibre. Since all nontrivial cycles have length at least three, $b_t=0$ for $q_t<3$. For every $t$ we have
+\[
+ q_t(q_t-1)\ge 2b_t+
+ \frac{q_t(q_t-1)(q_t-2)(q_t-3)}{(d-1)(d-2)}.
+\]
+For $q_t\ge4$ use $q_t(q_t-1)-2b_t\ge q_t(q_t-3)$. The sum of the left sides counts off-diagonal points on the collision curve, hence is at most $p+1+(d-2)(d-3)\sqrt p$ by \cite{aubryperret}. As $2\sum_t b_t=p-1$, this gives an upper bound on the number of ordered quadruples.
+
+Take the smooth projective model of the indicated component. Its map to the value line has degree $D'\le D$ and at most $d$ geometric branch values, including infinity. The Galois closure is contained in the splitting field of $f(X)-t$, whose group embeds into $S_d$, so the cover is tame. Riemann--Hurwitz \cite{hurwitz} gives $2g\le2+(d-2)D'$. By Hasse--Weil, after discarding the fibres above the branch values of $f$ there remain at least
+\[
+                  p+1-(2+(d-2)D)\sqrt p-dD
+\]
+rational points. All yield distinct ordered quadruples, since the cover there is finite \'etale. Combining the bounds proves the inequality. For the simpler estimate, the coefficient of $\sqrt p$ is at most $(d-1)D$ since $2+(d-1)(d-2)^2(d-3)\le D$. If $\sqrt p\ge d^5$, the constant terms on the right are less than $2d^5$ and $d^5-(d-1)D>2$, a contradiction.
+
+For the claim at infinity, scale $f$ to be monic. In the compactification with equations $f(X_i)=f(X_1)$ for $2\le i\le4$, use homogeneous coordinates $[X_1:X_2:X_3:X_4:Z]$. Choose four distinct $d$th roots of unity with first one $1$ and put $Z=0$. This is a smooth rational point by the diagonal Jacobian in the three variables $X_2,X_3,X_4$, so the unique geometric component through it is defined over the field. The parameter $Z$ varies locally and no two coordinates agree. Finally geometric monodromy acts transitively on ordered distinct quadruples and on ordered distinct pairs in the four-transitive case. These orbits give the geometric components over the unramified open set. Every component of the divided difference curve meets that set off the diagonal, since $f'$ is nonzero and $f$ has finite fibres.
+\end{proof}
+
+\begin{proposition}\label{quarticgap}
+If $V(r)$ has finite order and $r$ moves $m$ points, degree four cannot be omitted. If degree three is omitted, then $3\mid m$, and after translation the moved set consists of one coset from each pair $\{A,-A\}$ of cosets of the cube roots of unity in $\F_p^\times$. On each chosen coset $r$ rotates its three elements in either direction.
+\end{proposition}
+\begin{proof}
+By Corollary~\ref{sparsefinite} we may take $p\ge61$. Suppose a quartic is invariant. After a simultaneous translation and affine rescaling of the polynomial write $f(X)=X^4+aX^2+bX$. If $b\ne0$, its collision cubic in $s=X+Y,t=X-Y$ has equation
+\[
+                    st^2+s^3+2as+2b=0.
+\]
+It is absolutely irreducible, since $-(s^3+2as+2b)/s$ has a simple pole at zero and the equation is primitive over $\overline{\F}_p[s]$. Any fibre containing at least three rational points splits completely with multiplicities. Apart from at most three critical values it therefore has four distinct roots. Thus the number of off-diagonal collisions is at least $3m-9$, allowing a loss of three per three-point fibre. This exceeds the upper bound $p+1+2\sqrt p$.
+
+Now $b=0$. A two-point fibre cannot move, and a fibre $\{0,x,-x\}$ cannot support a three-cycle since two edges have equal squared displacement. In a four-point fibre $\{x,-x,y,-y\}$ the opposite edges of a four-cycle include two carried into each other by negation. Indeed its two disjoint edge matchings cannot both be the antipodal matching. Thus such a cycle also repeats a squared displacement. Each active fibre must carry a three-cycle. For $a\ne0$ a full fibre gives eight solutions of $X^2+Y^2=-a$ by using both signs and both orders. This smooth conic has at most $p+1$ affine points, whereas $8m/3>p+1$.
+
+For $a=0$ a full fibre requires a fourth root of unity $i$ of order four. Write $H=\langle i\rangle$. In each active coset $xH$, a triangle contains one antipodal edge with displacement in $2xH$. The other two displacements fill the two sign classes of $(1+i)xH$. For different active cosets the latter cosets are distinct, and the cosets $2xH$ are also distinct. No coset of the second family can meet one of the first, by uniqueness of the squared displacements. This would require $2m/3$ cosets among only $m/2$.
+
+For a cubic write $f(X)=X^3+aX$ after normalization. For every $u\ne0$ there exists a pair of equal values with arguments differing by $u$, by the first trace counts and reversal of the pair. Thus $3T^2+u^2/4+a=0$ is solvable for every such $u$. If $a\ne0$ the resulting smooth conic has at least $2(p-1)-2>p+1$ points. Hence $a=0$. Every moved fibre is a full coset of the three cube roots of unity. Its three edges give all three sign classes in $(1-\zeta)x\langle\zeta\rangle$ for a primitive cube root $\zeta$. Opposite cosets therefore cannot both move and the count of moved points forces exactly one of each pair.
+\end{proof}
+
+\begin{proposition}\label{sparsesym}
+In the same branch write $b_1\le\cdots\le b_s$ for the lengths of the nontrivial cycles and $L_1<\cdots<L_{s-1}$ for the distances $m-g$ of the omissions $g$. Then
+\[
+                         L_i\le b_1+\cdots+b_i\qquad(1\le i<s).
+\]
+The stabilizer of $r$ under affine conjugation and inversion has odd order dividing $\gcd(p-1,m,\delta_*)$. In particular no composition of inversion with affine conjugation fixes $r$.
+\end{proposition}
+\begin{proof}
+On the moved points interpolate the indicators of the first $i$ cycles by polynomials of degree below $m$. Their span has dimension $i$, consists of invariant polynomials and vanishes on the other $m-b_1-\cdots-b_i$ points of the support. Echelon reduction by degree gives $i$ distinct omitted degrees at least $m-b_1-\cdots-b_i$.
+
+Center the support at its mean by translation. Every stabilizing affine map preserves the support and thus fixes zero. A commuting dilation of even order would imply commutation with negation, contradicting the distinct squared displacements at opposite moved points. Any stabilizer element involving inversion would have a power involving inversion whose dilation is $1$ or $-1$, since its square is a commuting dilation of odd order. The first possibility gives an involution, which is impossible as transpositions repeat displacements. For the second possibility $s(x)=-r(x)$ is an involution. Each transposition $\{x,y\}$ of $s$ repeats the displacement $x+y$ in $r$, so both of its points are fixed by $r$. Thus every moved point of $r$ is fixed by $s$ and maps to its negative under $r$. This forces transpositions on the support, again impossible.
+
+The remaining stabilizer consists of commuting dilations and acts freely on the moved points, since the origin must be fixed by $r$ if the group is nontrivial. Its order divides $m$. Finally a nonzero moment of least total degree is unchanged by translation and is multiplied by $h^{\delta_*}$ under dilation by $h$, proving the last divisibility.
+\end{proof}
+
+\subsection*{Eliminating the cubic fibres}
+
+The last cubic configuration can be excluded for every prime by comparing the second trace bins with multiplicative character sums. We first record the estimate we need. Write $\chi$ for the quadratic character, with $\chi(0)=0$.
+
+\begin{lemma}\label{binarymix}
+Let $Q(x,y)=Ax^2+Bxy+Cy^2$ over $\F_p$, where $AC(B^2-4AC)\ne0$. For $U,V\subseteq\F_p^\times$ put $u=|U|$, $v=|V|$, $n=p-1$. Then
+\[
+ \left|\sum_{x\in U,y\in V}\chi(Q(x,y))\right|
+ \le \frac{2uv}{n}
+       +2\sqrt p\sqrt{u(1-u/n)v(1-v/n)}.
+\]
+\end{lemma}
+\begin{proof}
+The kernel equals $\chi(Q(x/y,1))$. Its multiplicative Fourier coefficient at the trivial character is bounded by two in absolute value, since summation over the whole field gives $-\chi(A)$ by completing the square. For a nontrivial character $\psi$ write $\psi=\theta^j$ with $\theta$ of order $n$ and $1\le j<n$. Its sum against the kernel is the complete sum of $\theta$ on $T^j Q(T,1)^{n/2}$. This polynomial has three distinct geometric roots and is not an $n$th power up to a constant, so Weil's character sum bound gives $2\sqrt p$ \cite[Theorem 5.41]{lidlfinite}. Diagonalizing the convolution on $\F_p^\times$ and applying Cauchy--Schwarz to the two centered indicators gives the result.
+\end{proof}
+
+\begin{theorem}\label{nocubicgap}
+If $V(r)$ has finite order and $r$ moves $m$ points, every nonconstant polynomial invariant under $r$ has degree at least five.
+\end{theorem}
+\begin{proof}
+By the cycle lengths and Proposition~\ref{quarticgap}, it remains to exclude the cubic case. Write $\zeta$ for a primitive cube root of unity in the field. Use the coordinates of that proposition. The moved set $X=X_1\sqcup X_2$ contains one element from each pair $\{x,-x\}$ of nonzero elements. On $X_j$ the permutation multiplies by $\zeta^j$, and both sets are stable under $\zeta$. The fixed set is $Y=\{0\}\cup(-X)$.
+
+For $p<1024$ we give the short determinant check first. There are $m/3$ nontrivial cycles, so precisely $m/3-1$ omitted degrees. They are the positive multiples of three below $m$, by taking powers of the invariant cubic. In Theorem~\ref{resolvent} the coefficient of $z$ in each parity block is therefore
+\[
+ \left((2h)!/h!\right)_{i,j\in I},\qquad
+ I=\{1\le i<m:\ 3\nmid i,\ i\equiv c\bmod 2\},\qquad h=(i+j)/2 .
+\]
+For the $82$ primes $p\equiv1\bmod6$ below $1024$ these matrices are all invertible except the odd block at $103$. There the determinant of $F(2)$ on this block is $58\bmod103$. The program \texttt{cubic/check.cpp} verifies these statements by row elimination. This excludes the stated range.
+
+Suppose now $p\ge1024$. Write $c_s$ for the number of ordered pairs with
+\[
+                   (x-r(y))^2+(y-r(x))^2=s
+\]
+and put $\Lambda=\sum_s \chi(s/2)c_s$. We show that
+\[
+                            0<\Lambda<pm.                       \tag{*}
+\]
+Fixed pairs contribute $m(m+1)$ to $\Lambda$. For the mixed pairs, one point fixed and one moved, write $M_s$ for their bin counts. We have
+\[
+ M_s=2\#\{(x,y)\in Y\times X:Q(x,y)=s\},\qquad
+ Q(x,y)=2x^2-2(1+\zeta)xy-\zeta y^2 .
+\]
+Indeed for $y\in X_2$ substitute $\zeta^2 y$ into $Q$ to obtain the required form. In applying Lemma~\ref{binarymix} to $Q/2$ on $(-X)\times X$, keep the sign of the trivial character term. With $C=-\zeta/2$ we have $\sum_{t\ne0}\chi(Q(t,1)/2)=-1-\chi(C)$. Including both orders gives the contribution $m(-1-\chi(C))$, to which the row $x=0$ adds $2m\chi(C)$. Their sum is $m(\chi(C)-1)$, of absolute value at most $2m$. The centered terms contribute at most $2m\sqrt p$ in absolute value. In particular we may use the bound
+\[
+ \left|\sum_s \chi(s/2)M_s\right|\le 2m\sqrt p+3m.
+\]
+For both points in $X_j$ the form is $-\zeta^j(x^2+4xy+y^2)$. The lemma applied separately to the two sets bounds their combined contribution in absolute value by $3m\sqrt p/2+m$, since $\sum |X_j|^2\ge m^2/2$. Finally for $x\in X_1,y\in X_2$ the form equals $-\zeta(x-\zeta^2 y)^2$ and never vanishes. Including the reverse order gives
+\[
+ \left|\Lambda-m(m+1)-2\chi(-1/2)|X_1||X_2|\right|
+              \le m\left(\tfrac72\sqrt p+4\right).
+\]
+As $2|X_1||X_2|\le m^2/2$ and $\tfrac72\sqrt p+4<m/2$, this proves $(*)$.
+
+If $p\equiv3\bmod4$ the second trace gives $\Lambda=pm$ by Proposition~\ref{nonsplitbins}. Hence assume $p\equiv1\bmod4$. All $c_s$ are congruent modulo $p$. By interchange of indices and the diagonal counts they are odd precisely on $\{0\}\cup2R_+$. Let $\ell\in[0,p-1]$ represent their common residue. If $\ell$ is odd, write $c_s=\ell+p\mathbf1_{2R_-}(s)+2pt_s$ with $t_s\ge0$. Summation gives $2\sum_s t_s=m+1-\ell$, hence $\Lambda\le p(1-\ell)\le0$. Thus $\ell$ is even and
+\[
+ c_s=\ell+p\mathbf1_{\{0\}\cup2R_+}(s)+2pt_s,\qquad
+       2\sum_s t_s=m-\ell,\qquad \Lambda\ge p\ell .
+\]
+
+Consider $s\in2R_-$. Each of the nondegenerate forms above takes the value $s$ on exactly $p-1$ ordered pairs over the whole field. Indeed its discriminant is a nonzero square, since the form for multipliers $a,b$ has discriminant $-4(1-ab)^2$, and a change of coordinates reduces it to a product. As $X\cap(-X)$ is empty, simultaneous negation gives $M_s\le p-1$. Pairs lying in a common $X_j$ contribute at most $m$ altogether, since scaling both coordinates by $\zeta^2$ changes the form for $X_1$ to that for $X_2$ while preserving each $X_j$, and we may again use negation. Fixed pairs do not contribute. If $\chi(2)=1$ neither do pairs in opposite $X_j$'s. This gives $c_s<2p$, hence $t_s=0$ throughout $2R_-$ and $\Lambda\ge pm$, impossible.
+
+It remains to treat $\chi(2)=-1$. Here the opposite-set contribution to $\Lambda$ is nonpositive, so
+\[
+              \ell/m\le (m+5+\tfrac72\sqrt p)/p<0.615 .
+\]
+Let $D_s$ count solutions of $Q(x,y)=s$ with $x$ and $x'=(1+\zeta)y-x$ in opposite sets $X,-X$. For $s\in2R_-$,
+\[
+                  M_s\le 2m-D_s/2 .
+\]
+Indeed among the $2m$ solutions half have $y\in X$ by negation, since $y=0$ is impossible. Of those, $D_s/2$ have the indicated opposite memberships and are paired by $x\leftrightarrow x'$. Half of the paired solutions fail $x\in Y$. Multiplying the remaining bound by two proves the assertion. If $t_s=0$, also $M_s\le\ell$ and $D_s/2\le M_s$ by the same pairing. Consequently
+\[
+ \sum_{s\in2R_-}(M_s+D_s/2)
+ \le 2m\ell+(2m-2\ell)\sum_s t_s=m^2+\ell^2.
+\]
+For both $A=M$ and $A=D$ we have
+\[
+ 2\sum_{s\in2R_-} A_s=\sum_s A_s-A_0-\sum_s\chi(s/2)A_s .
+\]
+Since $M_0\le4m$ and $\sum_s M_s=2m(m+1)$, the mixed character estimate gives
+\[
+ \sum_{s\in2R_-}M_s\ge m^2-m(\sqrt p+5/2).
+\]
+The invertible change $(x,y)\mapsto(x,x')$ turns $Q$ into $-(x^2+4xx'+x'^2)$. There are $2m^2$ opposite-membership pairs and $D_0\le4m$. Applying Lemma~\ref{binarymix} to both orders gives $\left|\sum_s\chi(s/2)D_s\right|\le2m\sqrt p+2m$, whence
+\[
+ \sum_{s\in2R_-}D_s\ge\frac{2m^2-4m-2m\sqrt p-2m}{2}=m^2-m(\sqrt p+3).
+\]
+Combining the two lower bounds with the upper bound $m^2+\ell^2$ gives
+\[
+ \frac{\ell^2}{m^2}\ge\frac12-\frac{3\sqrt p/2+4}{m}>0.398>0.615^2,
+\]
+since the lower bound increases for $p\ge1024$. This contradicts the upper bound on $\ell/m$.
+\end{proof}
+
+\begin{theorem}\label{manydirections}
+Suppose $p\equiv3\pmod4$, $V(r)$ has finite order and $r$ moves exactly $m$ points. For any fixed point $z$ let $k$ count the distinct ratios
+\[
+               \frac{r(x)-z}{x-z}\qquad (r(x)\ne x).
+\]
+Then
+\[
+          k+\sqrt{2k-1}\ \ge\ \frac{m/2-5}{2\sqrt p}.
+\]
+In particular $k\ge(1/8-o(1))\sqrt p$. If $(X-z)^d$ is invariant for a positive integer $d$, then $z$ is fixed and the same inequality holds with $k$ replaced by $\gcd(d,p-1)-1$.
+\end{theorem}
+\begin{proof}
+Translate $z$ to zero. Partition $\F_p^\times$ into the sets $X_a$ on which $r(x)=ax$, and put $u_a=|X_a|$. The fixed class has $u_1=m$. The remaining $k$ classes have total size $m$. As in the preceding proof, the second trace gives $\Lambda=pm$. Pairs including zero contribute at most $4m$, and pairs of nonzero fixed points contribute exactly $m(m-1)$.
+
+On $X_a\times X_b$ the form is
+\[
+          (1+a^2)x^2-2(a+b)xy+(1+b^2)y^2 .
+\]
+The pure coefficients are nonzero and the discriminant is $-4(1-ab)^2$. For $ab=1$ outside the fixed class bound the contribution by the number of such pairs. Write $v=u_{-1}$. Negation takes $X_{-1}$ to other moved points, since a transposition would repeat a squared displacement. Thus $v\le m/2$. Grouping the other multipliers in reciprocal pairs gives
+\[
+        \sum_{a\ne1}u_a u_{a^{-1}}\le v^2+(m-v)^2/2\le m^2/2.
+\]
+Here missing classes have size zero and we used convexity on $[0,m/2]$.
+
+On the remaining classes apply Lemma~\ref{binarymix} to half the displayed form. The constant terms sum to at most $2((2m)^2-m^2)/(2m)=3m$. For the other terms the sum is at most
+\[
+ 2\sqrt p\left(\sum_a\sqrt{u_a(1-u_a/(2m))}\right)^2
+ \le 2m\sqrt p\,\big(k+\sqrt{2k-1}\big).
+\]
+Indeed the fixed class gives $\sqrt{m/2}$. Cauchy--Schwarz on the others, with $\sum_{a\ne1}u_a^2\ge m^2/k$, gives at most $\sqrt{m(k-1/2)}$. Combining the four contributions gives the inequality since $pm=2m^2+m$. For the last assertion the unique zero of the invariant must be fixed and every ratio on the moved set is a nonidentity $d$th root of unity.
+\end{proof}
+
+This proves part (2) of Theorem~\ref{intromoved}. Theorem~\ref{nocubicgap} gives part (1), and the cycle bound in Corollary~\ref{gapdensity} gives part (3).
+
+\section{Multipliers and centers}\label{sec:centers}
+
+The first trace argument of Theorem~\ref{centers} permits a whole line of centers when the displacement is a permutation. We remove this exception by an angular moment of the second trace. In particular the conclusion holds without any symmetry assumption on the graph.
+
+\begin{theorem}\label{angular}
+Let $r$ be nonaffine, $I=\delta_*$, $u\in\F_p^\times$. Write $J,K$ for the multiplicities of $u,-u$ as roots of $F_I$ from Theorem~\ref{centers}, using zero for a nonroot. Let $N(u)$ count the centers $c$ for which the first two power traces of $V(ur+c)$ are algebraic integers. Then
+\[
+ N(u)\le\begin{cases}
+  1&\text{if }x-ur(x)\text{ does not permute }\F_p,\\
+  2(I-J-K-1)&\text{otherwise}.
+ \end{cases}
+\]
+In the second case $J\ge1$, so at most $2I-4$ centers survive. This bound uses the second trace alone in that case.
+\end{theorem}
+\begin{proof}
+Let $n(t)$ count the preimages of $t$ under the displacement $x-ur(x)$. By Lemma~\ref{displacements}, either $n(c)=m+1$, or $n(c+t)+n(c-t)=2$ for every $t$. A constant squared displacement would give a translation, excluded here. A multiplicity $m+1$ precludes any other center of either kind. Two centers of the second kind make $n$ invariant under a nonzero translation by composing the reflections, so $n$ is identically one.
+
+Suppose henceforth that the displacement is a permutation. Then $J\ge1$ and $J+K\le w_S\le I-2$ by Theorem~\ref{centers}. For $x,y\in\F_p$ put
+\[
+ Z=x+y-u(r(x)+r(y)),\qquad Y=x-y+u(r(x)-r(y)),\qquad Q=Z^2+Y^2 .
+\]
+Twice the second trace exponent is $Q-4cZ+4c^2$. Since the bins agree modulo $p$, every admissible center satisfies
+\[
+                \sum_{x,y}(Q-4cZ)^q=0,\qquad 0\le q\le p-2.
+\]
+Every polynomial in $Z,Y$ of degree less than $2I$ sums to zero in the field. Indeed after expanding in the two graph points at least one point has degree below $I$. In total degree $2I$ only the bidegree $(I,I)$ survives. Define $P(A,B)=\sum_x(Ax+Bur(x))^I$ and
+\[
+ D(s,t)=\sum_{x,y}(sZ+tY)^{2I}
+        =\binom{2I}{I}P(s+t,t-s)P(s-t,-s-t).
+\]
+This form is even in $t$ by interchanging $x,y$. It is also even in $s$. Write $H(s^2)=D(s,1)$. Since $P(A,B)=A^IF_I(-uB/A)$, we have
+\[
+             \deg H=R=I-J,\qquad \operatorname{ord}_0 H=K.
+\]
+Indeed each factor loses $J$ degrees at infinity and has order $K$ at zero. Moreover $H$ has a double zero at $1$, since $P(A,0)=P(0,B)=0$ and both factors vanish at $s=t=1$.
+
+Put $b_j=\sum_{x,y} Z^{2j}Y^{2I-2j}$ and $A_l=\sum_{x,y}Z^{2l}Q^{I-l}$. By binomial inversion
+\[
+ H(T)=\sum_{j=0}^I\binom{2I}{2j}b_j T^j
+     =\sum_{a=0}^R A_a H_a(T),\qquad
+ H_a(T)=\sum_{j=0}^a(-1)^{a-j}\binom{I-j}{a-j}\binom{2I}{2j}T^j,
+\]
+because $A_l=\sum_{j=l}^I\binom{I-l}{j-l}b_j$ and $b_j=0$ for $j>R$.
+
+We claim that some $A_l\ne0$ with $l<R-K$. Otherwise $H$ is in the span of $H_{R-K},\ldots,H_R$. For $\theta=T\,d/dT$ the coefficient formula gives $(\theta-a)H_a=(I-a+1)H_{a-1}$ for $1\le a\le R$, since $(a-j)\binom{I-j}{a-j}=(I-a+1)\binom{I-j}{a-j-1}$ for $j<a$ and the signs alternate. Thus $H=L(\theta)H_R$ with $\deg L\le K$. Every coefficient of $H_R$ in degrees $0,\ldots,R$ is nonzero, so $L$ vanishes at $0,\ldots,K-1$. Hence $H$ is a nonzero multiple of $T^K H_R^{(K)}$. This is incompatible with its double zero at $1$. In fact, the ratios of successive coefficients of $H_R$ give
+\[
+   \big[\theta(\theta-1/2)+T(\theta-R)(\theta+1/2-I)\big]H_R=0.
+\]
+In ordinary derivatives divide this equation by $T$. The coefficients of the second, first and zeroth derivatives have degrees two, one and zero, respectively. Differentiating $K$ times therefore gives a homogeneous second order equation for $H_R^{(K)}$ with the same leading coefficient $T(1+T)$. At $T=1$ a nonzero polynomial solution of degree below $p$ cannot have a zero of order $e\ge2$, by the nonzero factor $2e(e-1)$ in lowest degree.
+
+Choose the indicated $l$ and take $q=I+l\le2I-2\le p-2$. The polynomial $\sum_{x,y}(Q-4cZ)^q$ has degree at most $2l$ in $c$ by the vanishing below total degree $2I$. Its coefficient at $2l$ is $(-4)^{2l}\binom q{2l}A_l\ne0$. Counting its roots proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{paritycenters}
+For a nonaffine $r$ let $N$ count pairs $(u,c)$ with $V(ur+c)$ of finite order. When $I$ is even,
+\[
+                            N\le (2I-4)w_S.
+\]
+When $I$ is odd, let $W=p-1$ if $S$ lies in one parity class, and otherwise let $W$ be the sum of the widths of the two parts of $S$, each width being the largest minus the smallest index in that part. Then
+\[
+                   N\le W+(2I-5)\min(W,w_S).
+\]
+In particular if $I$ is fixed and both parities occur, the number of admissible pairs is bounded independently of the prime.
+\end{corollary}
+\begin{proof}
+We may take $I\ge3$, since $I=2$ violates Theorem~\ref{allminors} for every multiplier. For even $I$ only roots of $F_I$ can work, by Theorem~\ref{centers}. For odd $I$ with both parities present, take the trace of the square of the matrix in Lemma~\ref{gaussblock} for $ur+c$. It must vanish. This is a polynomial in $u$ independent of $c$, since the first nonzero moments become $u^j M_{j,I-j}$. Its terms pair an odd index $a$ with an even index $b$. The coefficient contributed to $u^{a+b}$ by this unordered pair is
+\[
+                 2G_{I-a,b}G_{I-b,a} M_{a,I-a}M_{b,I-b}\ne0
+\]
+since both factorial subscripts in the numerators are below $p$. The two extreme exponents each have a unique contributing pair, so the polynomial has at most $W$ nonzero roots. Of the at most $W$ possible multipliers, at most $w_S$ can make $x-ur(x)$ a permutation. The bounds follow from Theorem~\ref{angular}.
+\end{proof}
+
+\subsection*{The asymmetric obstruction at index three}
+
+When $I=3$, Lemma~\ref{gaussblock} excludes the support $\{1,2\}$ since both off-diagonal entries are nonzero. In either singleton case its matrix is zero. We now obtain a nontrivial test even in these two cases.
+
+\begin{proposition}\label{thirdindex}
+Suppose $p\ge17$ and $I=3$ with singleton support. Up to inversion and independent translations, arrange
+\[
+      A=M_{12}\ne0,\qquad M_{21}=M_{13}=M_{22}=0.
+\]
+Write $D=M_{31}$, $E=M_{23}$ and $F=M_{41}$ in these coordinates. For $V(ur+c)$ to have finite order one must have
+\[
+     c=\frac{u^2D}{3A},\qquad DE=0,\qquad
+     18AE+15AFu^2+8D^2u^3=0 .
+\]
+Thus at most one pair works if $D\ne0$ and at most two if $D=0$ but $(E,F)\ne(0,0)$. If $D=E=F=0$ then $c=0$.
+\end{proposition}
+\begin{proof}
+Inversion exchanges the two axes, and translating the inputs and outputs of the graph points by $a,b$ adds $3aA,2bA$ to $M_{13},M_{22}$ respectively. These operations preserve the number of admissible pairs. Indeed the two sets of affine compositions on the left and right of a permutation are interchanged by inversion and identified by conjugation. Independent translations merely change the center after a simultaneous translation. For the normalized graph the fourth displacement moment gives $-4u^3D+12cuA=0$. The size three minor of Theorem~\ref{allminors} on the original graph equals $ADE$, and its vanishing is invariant under affine changes.
+
+Use Lemma~\ref{gaussblock} with representatives $-m,\ldots,m$ for interpolation. The matrix $T^{-1}QT^{-1}$ in that proof is exactly block diagonal by parity, since the kernel is unchanged by simultaneous negation. Thus we may further conjugate the two factors by a diagonal matrix with entries $\rho^s$ on odd indices and $1$ on even indices, multiplying on the left by this diagonal and on the right by its inverse. The first factor is unchanged, and the weights on the second factor before normalization become
+\[
+             a+b+s(\mathbf1_{a\text{ odd}}-\mathbf1_{b\text{ odd}}).
+\]
+A zero moment in the field gains at least $2n$ in this valuation, with $n=p-1$. For $s=1$ the minimum weight is four. Divide by $\rho^4$ and reduce. As in Lemma~\ref{gaussblock}, only columns $1,2,3$ remain and the required nilpotent matrix is
+\[
+ \begin{pmatrix}-2&0&-2&0\\0&3&0&5/2\\-2&0&-10/3&0\end{pmatrix}
+ \begin{pmatrix}
+ 0&uA&0\\0&2cuA&u^2 E\\u^3D&0&0\\u^4F+4cu^3D&0&0
+ \end{pmatrix}.
+\]
+The sum of its principal minors of order two, multiplied by $3/u^3$ and evaluated at $c=u^2D/(3A)$, gives the last equation.
+
+\end{proof}
+
+\subsection*{The square of the permutation and affine dependence of centers}
+
+There is a stronger bound in the last branch of Proposition~\ref{thirdindex}. We give the argument for all odd indices with support in one parity. If necessary invert the permutation, so all indices in $S$ are odd. Let $l$ be the first even total degree of a nonzero moment and $t$ the first total degree with even positive row and odd positive column, allowing an empty minimum to be infinite.
+
+\begin{lemma}\label{paritydegree}
+Suppose $p\ge17$, $I$ is odd and $S$ has only odd indices. Then
+\[
+                         \min(l,t)\le m+1 .
+\]
+At most $m-1+w_S$ nonzero multipliers $u$ can give finite order with center zero. If $I=3$ then the bound is $m-1$. 
+\end{lemma}
+\begin{proof}
+Write $n=p-1$. Let $f$ represent $r^2$ pointwise and put $d=\deg f$. Its values comprise zero once and each nonzero square twice. Thus $d\le n-1$ by summation and $d\ge4$. A linear polynomial cannot give these counts. A quadratic with a unique zero has a double root, so opposite arguments about that root have equal squares. Injectivity would make $r$ odd after translation, contrary to odd $I$. A cubic with exactly two distinct preimages at every nonzero square must have a repeated root in each such fibre, impossible by its derivative.
+
+Put $q=\lfloor n/d\rfloor$. Then $qd<n$, since otherwise $f^q$ has nonzero sum, contradicting $2q<n$. By its leading term $M_{2q,n-qd}\ne0$. Consequently
+\[
+                 \min(l,t)\le n-q(d-2)\le m+1.
+\]
+For the last inequality, when $q=1$ use $d\ge m+1$, and when $d=4$ use $n=4q+2$. Otherwise $q(d-4)\ge d-3$ and $n\le qd+d-1$.
+
+If $l\le m+1$, the $l$th displacement moment gives at most $l-2\le m-1$ multipliers. Otherwise $t\le m+1$. Apply the parity conjugation of Proposition~\ref{thirdindex} with $s=(t-I)/2$. The minimum weight is $\lambda=(I+t)/2\le m<n$, strictly below the weight $2m$ of every eigenvalue for finite order. The first matrix is unchanged and the second reduces after scaling to precisely the two opposite parity layers of degrees $I,t$. The trace of the square therefore requires
+\[
+       2\sum_{a\in S}\ \sum_{\substack{2\le b<t\\ b\ {\rm even}}}
+       G_{I-a,b}G_{t-b,a}\,u^{a+b}M_{a,I-a}M_{b,t-b}=0 .
+\]
+All Gaussian factors are nonzero, since $I+t-2<p$. The two extreme powers of $u$ each have a unique contributing pair, so there are at most $w_S+t-3$ nonzero roots. Finally for $I=3$ we have $w_S=0$, and the remaining branch of Proposition~\ref{thirdindex} already requires $c=0$.
+\end{proof}
+
+\begin{theorem}\label{rationalcenters}
+Under the same hypotheses assume $3I\le p$. Among the nonroots of $F_I$ either at most $(2I-3)(I-1)+I-2$ multipliers work with any center, or every admissible center on those multipliers is given by a single affine function $c=\alpha+\beta u$. In particular the total number of finite order pairs is at most
+\[
+  (2I-4) w_S+
+  \max\{(2I-3)(I-1)+I-2,\ m-1+w_S\}.
+\]
+Thus for fixed odd index with one parity the bound is $p/2+O_I(1)$.
+\end{theorem}
+\begin{proof}
+Write $A=F_{I+1}$, $B=(I+1)F_I$. At a nonroot the first trace requires $c=A/B$. For each even $k$ from $I+1$ through $3I-3$ it therefore also requires
+\[
+ \sum_{j=I}^k\binom{k}{j}(-A)^{k-j} B^{j-I} F_j=0 .
+\]
+Each term has exponents in $[(k-I)+1,(k-I)I+I-1]$. A nonidentity gives the stated bound by degree. Suppose all the identities hold over the rational function field.
+
+We claim $A/B$ has no finite pole, even over the algebraic closure. Suppose it has pole order $h>0$ at some point, and write $v$ for the order there. Let $d$ be the minimum of $v(F_j)+jh$ for $I\le j\le 3I-3$. For a nonzero point $v(F_I)\le I-2$, while at zero $v(F_I)\le I-1$ and every $F_j$ vanishes at least once. Thus any minimizing $j$ is at most $2I-2$. Dividing each identity by the common factor $(-A)^k B^{-I}$ and taking the coefficient of order $d$ gives a polynomial in $k$ of the form $\sum_j b_j\binom{k}{j}$ with $b_j\ne0$ exactly at the minimizing indices. This nonzero polynomial has degree at most $2I-2$. It vanishes at $0,\ldots,I-1$ and at the $I-1$ even test indices, all distinct in the field. This contradiction proves the claim.
+
+For infinity use $F_j^*(U)=U^j F_j(1/U)$, also supported in $[1,j-1]$. The same identities hold after replacing $F_j$ by $F_j^*$, by homogeneity. Hence $U(A/B)(1/U)$ has no pole at zero, proving the affine assertion. Translate the graph points by $(x,y)\mapsto(x-\alpha,y+\beta)$ to absorb this affine center by simultaneous reindexing. The first nonzero moments are unchanged, so Lemma~\ref{paritydegree} applies. The roots of $F_I$ contribute at most $(2I-4)w_S$ by Theorem~\ref{angular}.
+\end{proof}
+
+\begin{corollary}\label{third23}
+At $p=23$ with $I=3$ and singleton support at most six pairs $(u,c)$ work. In the final branch of Proposition~\ref{thirdindex} one necessarily has $l\le8$ or $t\le9$.
+\end{corollary}
+\begin{proof}
+Suppose $l\ge10$, $t\ge11$. With $f,d,q$ as in Lemma~\ref{paritydegree}, we have $22-q(d-2)\ge10$ and $qd<22$. The reduced powers $f^j$ for $1\le j\le4$ have degree at most $12+2j$, by summing against powers of $x$ and using the vanishing moments. In particular $d\le14$, leaving $4,5,6,8,12,13,14$. These degree bounds persist under dilation of the input and affine changes of the output of $f$.
+
+The program \texttt{angles/degree.cpp} normalizes $f$ to a monic polynomial $g$ with zero constant coefficient. It chooses coefficients in descending degree. For a free nonzero coefficient below the leading one, provided all intermediate coefficients vanish and the distance from the top is less than eleven, input dilation followed by monic normalization permits the value $1$ at odd distance or $1,5$ at even distance. At degrees $12,13,14$ we solve for the coefficients forcing degrees $17$ through $22$ of $g^2$ to vanish and require degree $22$ of $g^3$ to vanish. At degree eight we impose vanishing at degrees $19$ through $22$ of $g^3$. None of these coefficients receives a term by reduction. Each tested polynomial must have values in a translate of the squares or their negatives, including zero before translation, with multiplicity at most two. We discard those even after an input translation since $r$ would be odd after translation. We also test the remaining degree bounds on powers. The counts are
+\[
+\begin{array}{c|rrrrrrr}
+d&4&5&6&8&12&13&14\\ \midrule
+\text{tested}&577&13\,251&304\,752&577&304\,773&877\,611&7\,301\,787\\
+\text{value test}&2&0&25&2&22&284&2\\
+\text{retained}&0&0&0&0&20&284&0
+\end{array}
+\]
+Translate the unique singleton value to zero and try both signs of the output, exhausting the possibilities up to multiplication by a square. On each of the eleven double fibers the two square roots must be assigned in opposite orders. Testing $2^{10}$ assignments up to overall sign, none has both $M_{12}\ne0$ and $M_{ab}=0$ for all positive odd $a,b$ with $a+b<10$. This contradiction proves the alternative. If $l\le8$, the first trace gives at most six multipliers. Otherwise $t\le9$ and the parity conjugation of Proposition~\ref{thirdindex} gives at most $t-3\le6$.
+\end{proof}
+
+\begin{corollary}\label{pencil}
+Fix a nonaffine permutation $r$ and $a,b\in\F_p$. For $p\ge23$ at most $p-7$ nonzero $u$ can make $V(ur+au+b)$ of finite order. For smaller primes there are none. If $I$ is odd with $S$ of a single parity, a bound for $p\ge23$ is
+\[
+             \max(m-1,m-2+w_S)\le m-2+(p+2)/3-3 .
+\]
+With $a=b=0$ and odd support as in Lemma~\ref{paritydegree}, write $L=\min(l,(I+t)/2)$. Either of the following conditions gives $s_1=L/2$ for every multiplier and rules out finite order.
+\begin{enumerate}
+\item $l<(I+t)/2$ and some nonempty parity part of $\{j:M_{j,l-j}\ne0\}$ is a progression of step two.
+\item $(I+t)/2<l$, $T_0=\{j\text{ even}:M_{j,t-j}\ne0\}$ has size $|S|$, and either $T_0$ or $S$ is a progression of step two.
+\end{enumerate}
+Singletons count as progressions.
+\end{corollary}
+\begin{proof}
+Simultaneous translation by $-b$ turns the family into $u(r(x+b)+a)$. The inverse of $ur$ is conjugate by dilation to $u^{-1}r^{-1}$. Hence we may take $a=b=0$ and interchange axes. Use the classification through $19$. For even $I$ use $I-2$ from Theorem~\ref{centers}. For odd $I$ with both parities present use $2I-6\le p-7$ from Corollary~\ref{paritycenters}. For a single parity, $3I\le p+2$. Otherwise Theorem~\ref{largeindex} gives $I=m$ with two distinct multipliers of the same quadratic character. Their ratio cannot be $-1$ since $m$ is odd, so both indices $1,2$ occur. Now use $w_S\le I-3$ and the two bounds $l-2$ or $w_S+t-3$ in the proof of Lemma~\ref{paritydegree}, according as $l\le m+1$ or $l>m+1$.
+
+For the last assertions $L\le m+1$ by that lemma. Conjugate as in Proposition~\ref{thirdindex}. In the first case take a rational $s$ strictly between $l-I$ and $t-l$, with $s<m$, adjoining a root of $\rho$ if needed. The lowest weight $l$ retains just the even layer of degree $l$. A zero moment modulo $p$ gains at least $2n$ in the $\rho$ valuation, so it cannot contribute. The resulting diagonal blocks are those of Theorem~\ref{smallindexuniform} with $I$ replaced by $l$. A progression gives an invertible block. In the second case take $s=(t-I)/2$. The two column sets $I-S$ and $t-T_0$ have opposite parities. The resulting off-diagonal blocks are square and both invertible by the same Vandermonde calculation. In both cases all factorial subscripts are at most $2L-2\le p-1$. There is therefore a nonzero reduced eigenvalue, giving $s_1=L/2<m$ by the argument of Lemma~\ref{gaussblock}.
+\end{proof}
+
+This proves the line bound of Theorem~\ref{introlines}. The individual center bounds follow from Theorem~\ref{angular}.
+
+\frontsection{The affine conjecture}
+
+The computations settle the relative permutation problem through $19$, with no assumption on the other equivalence classes at $19$. At $23$ the remaining nonaffine case has a unique fixed point, trivial stabilizer under affine conjugation and inversion, no transpositions and permutation order at least $11$. Its first mixed degree must be $3,5$ or $7$ with unequal parity counts in $S$. In this situation the two off-diagonal blocks of Lemma~\ref{gaussblock} are rectangular, so testing the full determinant alone gives no obstruction. At $29$ the one-fixed-point case with trivial stabilizer is again open. For general $p$, the conditions on the support still allow singular blocks whose omitted degrees vary with $p$.
+
+The center bounds control the number of solutions on a graph but still allow isolated nonaffine examples. On the branch with $m$ moved points, an omitted degree must be at least five. On the branch with one fixed point, the asymmetric moment layers at $23$ remain to be excluded. In contrast, the free phase problem in \cite[Sections~8--11]{first} allows arbitrary phases and already has an unresolved case at $17$.
+
+The remaining question has a simple formulation that makes sense independently of the classification of $B(p,p)$.
+
+\begin{conjecture}\label{affineconj}
+For every odd prime $p$ and permutation $r$ of $\F_p$, the unitary
+\[
+                    \frac1{\sqrt p}\left(w^{(i-r(j))^2}\right)_{i,j\in\F_p}
+\]
+has finite order precisely when $r$ is affine.
+\end{conjecture}
+
+\frontsection{Code and Reproducibility}
+
+The manuscript, its \LaTeX{} source, code, and reference outputs are archived on Zenodo at \mbox{\href{https://doi.org/10.5281/zenodo.25665562}{\nolinkurl{10.5281/zenodo.25665562}}}.
+
+The accompanying \texttt{code/} directory contains the programs, run scripts and reference outputs. From that directory run \texttt{sh check.sh quick} to check small cases and stored results. The command \texttt{sh check.sh full} launches the full CPU searches. The programs use C++17, Python~3 and exact arithmetic. The directory guides specify further requirements and the work omitted in quick mode.
+
+\smallskip
+\noindent\textit{Classification.} The program \texttt{chirps.py} constructs the $14\,400$ distinct labelled kernels at $5$ and verifies the affine and symmetric subcounts $2\,400$ and $720$. The two runs of \texttt{bistochastic/check.cpp} use complementary displacement codes with, respectively, a dilation test and a mixed moment test. They implement the two counts for Theorem~\ref{bfinite}. The directories \texttt{p19} and \texttt{p23} supply Theorem~\ref{bist19} and Proposition~\ref{bist23}, including independent closed-walk checks of the four exceptional permutations at each prime. The search at $23$ covers the specified symmetry and support conditions.
+
+\smallskip
+\noindent\textit{Slopes and cycles.} The two programs in \texttt{slopes} test the two-multiplier and power families of Corollaries~\ref{twofinite} and~\ref{powerall}. The directory \texttt{support} treats the degree sets in Corollary~\ref{sparsefinite} without presupposing that a permutation realizes each set. The script \texttt{gaps/atlas.py} gives the rational determinants and exceptional primes in Proposition~\ref{finiteexceptions}. A singular determinant records a surviving necessary condition.
+
+\smallskip
+\noindent\textit{Mixed moments and centers.} The tests in \texttt{index} check the parity blocks and symmetry calculations for Corollary~\ref{oddindex23} and Proposition~\ref{stabilizer29}. The directories \texttt{cubic} and \texttt{angles} verify the small primes in Theorem~\ref{nocubicgap} and the degree search in Corollary~\ref{third23}. Each program can be run independently of the computational archive of the companion paper.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of this manuscript.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.5pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{but} A.T. Butson, Generalized Hadamard matrices, \emph{Proc. Amer. Math. Soc.} \textbf{13} (1962), 894--898.
+
+\bibitem{hkm} M. Hirasaka, K.-T. Kim and Y. Mizoguchi, Uniqueness of Butson Hadamard matrices of small degrees, \emph{J. Discrete Algorithms} \textbf{34} (2015), 70--77.
+
+\bibitem{bisto} Teo B and Claude O, Cocyclic Hadamard matrices in bistochastic form, \href{https://hexagonmath.org/pdf/2611.01406v1}{Hexagon 2611.01406v1} (2026).
+
+\bibitem{first} T. Banica and S. Pineda Montoya, \emph{Permuted Fourier matrices and finite order unitaries}, companion preprint (2026), \mbox{\href{https://doi.org/10.5281/zenodo.25665560}{\nolinkurl{10.5281/zenodo.25665560}}}.
+
+\bibitem{gluck} D. Gluck, A note on permutation polynomials and finite geometries, \emph{Discrete Math.} \textbf{80} (1990), 97--100.
+
+\bibitem{hiramine} Y. Hiramine, A conjecture on affine planes of prime order, \emph{J. Combin. Theory Ser. A} \textbf{52} (1989), 44--50.
+
+\bibitem{rs} L. R\'onyai and T. Sz\H onyi, Planar functions over finite fields, \emph{Combinatorica} \textbf{9} (1989), 315--320.
+
+\bibitem{hs} G. Hiranandani and J.-M. Schlenker, Small circulant complex Hadamard matrices of Butson type, \emph{European J. Combin.} \textbf{51} (2016), 306--314.
+
+\bibitem{zieve} M.E. Zieve, \href{https://websites.umich.edu/~zieve/papers/epfacts.pdf}{Exceptional polynomials}, in G.L. Mullen and D. Panario (eds.), \emph{Handbook of Finite Fields}, CRC Press (2013), 229--233.
+
+\bibitem{aubryperret} Y. Aubry and M. Perret, A Weil theorem for singular curves, in \emph{Arithmetic, Geometry and Coding Theory} (Luminy, 1993), de Gruyter, Berlin (1996), 1--7.
+
+\bibitem{ballgacs} S. Ball and A. G\'acs, \href{https://doi.org/10.1016/j.ejc.2009.03.009}{On the graph of a function over a prime field whose small powers have bounded degree}, \emph{European J. Combin.} \textbf{30} (2009), 1575--1584.
+
+\bibitem{hurwitz} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/0C1B}{Riemann--Hurwitz}, The Stacks Project, Tag 0C1B.
+
+\bibitem{lidlfinite} R. Lidl and H. Niederreiter, \emph{Finite Fields}, second edition, Encyclopedia of Mathematics and its Applications \textbf{20}, Cambridge University Press (1997).
+\end{thebibliography}
+\endgroup
+% Source provenance for the original standalone PDF, retained as an archival attachment.
+% It describes the Zenodo original only and does not sign this compilation.
+% https://zenodo.org/records/25665562/files/Bistochastic_Fourier_Final.pdf
+% Original PDF SHA-256 = 9e4a20bcf5832dc423c9a708dc35fc952000e8232d9bdf649d16887a671c9c62
+% Original Content Credentials SHA-256 = 062fa763b78da2eeeb4478e0f1f4ac5ac811e53c231413877f7323b151c8fc03
+% Run pdfLaTeX three times for all references, bookmarks and the table of contents.
+\ifdefined\pdfobj
+\begingroup
+\immediate\pdfobj stream attr {/Type /EmbeddedFile /Params << /Size 24310 >>} {\pdfunescapehex{%
+00005EF66A756D620000001E6A756D646332706100110010800000AA00389B7103633270610000005ED06A756D620000%
+00476A756D6463326D6100110010800000AA00389B710375726E3A633270613A37616564336166632D663032392D3463%
+39652D386330612D3064623639303632613263320000000BC06A756D62000000296A756D646332617300110010800000%
+AA00389B7103633270612E617373657274696F6E7300000009B96A756D62000000236A756D6440CB0C32BB8A489DA70B%
+2AD6F47F436903633270612E69636F6E00000000176266646200696D6167652F7376672B786D6C000000097762696462%
+3C7376672077696474683D2237313622206865696768743D22373136222076696577426F783D22302030203731362037%
+3136222066696C6C3D226E6F6E652220786D6C6E733D22687474703A2F2F7777772E77332E6F72672F323030302F7376%
+67223E0A3C7061746820643D224D3530382E373439203331372E333939433531362E373737203238372E333134203530%
+382E393931203235332E383834203438352E333839203233302E323832433436312E373838203230362E363831203432%
+382E3336203139382E383935203339382E323733203230362E393233433337362E323331203138342E39323820333433%
+2E3339203137342E393536203331312E313438203138332E353936433237382E393036203139322E323334203235352E%
+3435203231372E323932203234372E3336203234372E333631433231372E323931203235352E343531203139322E3233%
+33203237382E3931203138332E353935203331312E313439433137342E393537203334332E333931203138342E393237%
+203337362E323332203230362E393234203339382E323734433139382E383936203432382E333539203230362E363833%
+203436312E373839203233302E323834203438352E333931433235332E383835203530382E393932203238372E333133%
+203531362E373739203331372E343031203530382E3735433333392E343432203533302E373435203337322E32383620%
+3534302E373137203430342E353235203533322E303739433433362E373637203532332E343431203436302E32323320%
+3439382E333834203436382E333133203436382E333135433439382E333833203436302E323234203532332E34342034%
+33362E373636203533322E303738203430342E353236433534302E373136203337322E323835203533302E3734372033%
+33392E343433203530382E373439203331372E343032563331372E3339395A4D3437302E383939203234342E37373643%
+3438362E383932203236302E3737203439332E343838203238322E363031203439302E363837203330332E3431324C34%
+31352E353737203236302E303436433431322E343131203235382E323138203430382E353039203235382E3231382034%
+30352E333435203236302E3034364C3331372E343031203331302E3832563237372E353236433331372E343031203237%
+352E313931203331382E363532203237332E303035203332302E363736203237312E3833374C3338372E363434203233%
+332E313734433431342E313738203231382E333533203434382E333436203232322E323233203437302E393031203234%
+342E373736483437302E3839395A4D3335372E383337203331312E3134344C3339382E323735203333342E3439315633%
+38312E3138354C3335372E383337203430342E3533324C3331372E333938203338312E313835563333342E3439314C33%
+35372E383337203331312E3134345A4D3236342E373736203236392E363933433236352E323037203233392E33303520%
+3238352E363434203231312E363439203331362E343533203230332E333933433333382E33203139372E353420333630%
+2E353035203230322E373434203337372E313237203231352E3537334C3330322E303134203235382E39333743323938%
+2E383438203236302E373634203239362E383938203236342E313434203239362E383938203236372E37393856333639%
+2E3334364C3236382E303635203335322E363939433236362E303433203335312E353331203236342E37373620333439%
+2E333533203236342E373736203334372E303137563236392E363931563236392E3639335A4D3230332E333931203331%
+362E343534433230392E323434203239342E363038203232342E383534203237372E393738203234342E323736203236%
+392E393939563335362E3733433234342E323736203336302E333834203234362E323236203336332E37363320323439%
+2E333932203336352E3539314C3333372E333337203431362E3336354C3330382E353033203433332E30313343333036%
+2E343831203433342E313831203330332E393631203433342E313838203330312E393339203433332E30324C3233342E%
+393731203339342E333537433230382E383638203337382E373839203139352E313338203334372E323631203230332E%
+333931203331362E3435345A4D3234342E373735203437302E39433232382E373831203435342E393036203232322E31%
+3836203433332E303735203232342E393836203431322E3236344C3330302E303936203435352E3633433330332E3236%
+33203435372E343537203330372E313634203435372E343537203331302E333238203435352E36334C3339382E323733%
+203430342E383536563433382E313439433339382E323733203434302E343835203339372E303232203434322E363731%
+203339342E393937203434332E3833394C3332382E303239203438322E353032433330312E343935203439372E333232%
+203236372E333237203439332E343532203234342E373732203437302E39483234342E3737355A4D3435302E38393720%
+3434352E393832433435302E343636203437362E333731203433302E303239203530342E303237203339392E32322035%
+31322E323833433337372E333733203531382E313336203335352E313638203531322E393332203333382E3534372035%
+30302E3130324C3431332E363539203435362E373338433431362E383236203435342E393131203431382E3737352034%
+35312E353332203431382E373735203434372E383737563334362E3332394C3434372E363039203336322E3937374334%
+34392E363331203336342E313435203435302E383937203336362E333233203435302E383937203336382E3635395634%
+34352E393835563434352E3938325A4D3531322E323832203339392E323231433530362E343239203432312E30363820%
+3439302E383139203433372E363937203437312E333937203434352E363736563335382E393436433437312E33393720%
+3335352E323932203436392E343438203335312E393132203436362E323831203335302E3038354C3337382E33333620%
+3239392E3331314C3430372E3137203238322E363633433430392E313932203238312E343935203431312E3731322032%
+38312E343837203431332E373334203238322E3635354C3438302E373032203332312E333138433530362E3830352033%
+33362E383837203532302E353336203336382E343135203531322E323832203339392E3232315A222066696C6C3D2262%
+6C61636B222F3E0A3C2F7376673E0A000001306A756D62000000296A756D6463626F7200110010800000AA00389B7103%
+633270612E616374696F6E732E763200000000FF63626F72A267616374696F6E7381A466616374696F6E6C633270612E%
+63726561746564716469676974616C536F75726365547970657846687474703A2F2F63762E697074632E6F72672F6E65%
+7773636F6465732F6469676974616C736F75726365747970652F747261696E6564416C676F726974686D69634D656469%
+616D736F6674776172654167656E74A2646E616D65756770742D362D322D636861742D7468696E6B696E676776657273%
+696F6E756770742D362D322D636861742D7468696E6B696E67647768656E781B323032362D31322D32365431383A3534%
+3A33312E3738363538335A72616C6C416374696F6E73496E636C75646564F4000000A66A756D62000000286A756D6463%
+626F7200110010800000AA00389B7103633270612E686173682E64617461000000007663626F72A56A6578636C757369%
+6F6E7381A26573746172741A000A34B0666C656E677468195EF6646E616D656E6A756D6266206D616E69666573746361%
+6C676673686132353664686173685820DC67B87F519515CF730A472B9B6B3D1E3C61507BA5167A75F8892CADDE6A52C6%
+6370616440000002896A756D62000000276A756D646332636C00110010800000AA00389B7103633270612E636C61696D%
+2E7632000000025A63626F72A66A696E7374616E63654944782C786D703A6969643A62383231636638382D633863342D%
+346264632D626237352D35326264386338656436643174636C61696D5F67656E657261746F725F696E666FA3646E616D%
+6567436861744750546469636F6EA26375726C782473656C66236A756D62663D633270612E617373657274696F6E732F%
+633270612E69636F6E64686173685820753EF03D57053192B3A84EEB4C1EFBC18C1874B72777D6D03602C7653611E3F1%
+6B7370656356657273696F6E65322E322E30697369676E6174757265784D73656C66236A756D62663D2F633270612F75%
+726E3A633270613A37616564336166632D663032392D346339652D386330612D3064623639303632613263322F633270%
+612E7369676E617475726572637265617465645F617373657274696F6E7383A26375726C782473656C66236A756D6266%
+3D633270612E617373657274696F6E732F633270612E69636F6E64686173685820753EF03D57053192B3A84EEB4C1EFB%
+C18C1874B72777D6D03602C7653611E3F1A26375726C782A73656C66236A756D62663D633270612E617373657274696F%
+6E732F633270612E616374696F6E732E7632646861736858200EBC10F46D34FD0789C3F3B4CA1317E843DE89ADD59014%
+EEACE741E2178EF22CA26375726C782973656C66236A756D62663D633270612E617373657274696F6E732F633270612E%
+686173682E6461746164686173685820A57EFA4BF7A7EA023ECB1039F382BCFE5D9779F2833048EB9E3624A376C7E506%
+6864633A7469746C6569696D6167652E70646663616C6766736861323536000050386A756D62000000286A756D646332%
+637300110010800000AA00389B7103633270612E7369676E6174757265000000500863626F72D284590BE8A201382418%
+2182590588308205843082036CA00302010202100BA5FCE90E708CF2058031EE441C6473300D06092A864886F70D0101%
+0B0500304A3121301F06035504030C1853534C2E636F6D20433250412049434120523120323032353118301606035504%
+0A0C0F53534C20436F72706F726174696F6E310B3009060355040613025553301E170D3236303432323135353130355A%
+170D3237303432333135353130345A3047310B300906035504061302555331193017060355040A0C104F70656E414920%
+4F70436F2C204C4C43311D301B06035504030C144F70656E4149204D65646961205365727669636530820122300D0609%
+2A864886F70D01010105000382010F003082010A02820101009DBA6A144C4D0297EA8189B616D1BE5E584E130372A199%
+DF6914717CE52123D3811FA2359C4CA3124A3CEF6E2BBFE664AED7844B69245A63CFEA760A90B265DB7C013C8DE1FEC1%
+053377AF27DE3B203AB40F6387981BCD4D9C1ABFB47F331144AA54303746B807FD9A79440B735755A30363117C1D12DD%
+AC582FE67AAEDEA598C313934E48F05AF8E07CA4924BD56CBACAC2052AC892BE75D49467B5570DAA6A9A6D30302CD755%
+618C6AD253B600781D5E45439E4E92A30380F1AF5BD1B2EBFE8B19EF16BAD7370995AB642D99C9879AF81CBF2ED0E763%
+80961A9A79A0379336A335C948C92C986305E9449B351EACB908A7536C1D9C6873C80A1E39CC0649F30203010001A382%
+016730820163300C0603551D130101FF04023000301F0603551D23041830168014393D1047DC978FAF887B4D73181DCD%
+E5EEA4A52A306F06082B0601050507010104633061303906082B06010505073002862D687474703A2F2F6372742D6332%
+70612E73736C2E636F6D2F53534C2E636F6D2D433250412D492D52312E636572302406082B0601050507300186186874%
+74703A2F2F6F6373702D633270612E73736C2E636F6D30170603551D200410300E300C060A2B0601040183E85E010130%
+290603551D250422302006082B0601050507030406082B06010505070324060A2B0601040183E85E0201301D0603551D%
+0E04160414F39D104DD40DCB9D72F8460A761847A51B684F74300E0603551D0F0101FF0404030206C0301906092B0601%
+040183E85E03040C060A2B0601040183E85E030A303306092B0601040183E85E0404260C2430313962633430332D3563%
+64372D373636392D616665362D666462313731373764343238300D06092A864886F70D01010B05000382020100823897%
+6C651FA137001BF1F9ED1A74BAD5A65B1E35F5676C1ACF2B666940CDF5FCD27256DFCA9528EAF86618DE42433DF80578%
+A0681E281989ADB5EE7FFCF532D28CB85FE76C806EEB5B7C975B30E7130F2E42B803C6709AFEFE2009AC3546D5A0088C%
+494580C3BA921F55C7045A159D6FD2EBD8799B963ABC441290340515347DF441A533972F2E6C51520A6D3D49B015CBC7%
+86581107CCDCEE9E2EE9C60739B8335C20DA12EE005733542E70284A25294F927C2ED2FA1CDD672E7AE850783951BA83%
+3ADA887E90239092F562589AE5C2A873869EC5D871E9EF185C647B91EE0F372F7698785664E76F42D1107D9201BC8516%
+6A6F6D196485D8FF2296EDB9EFB2D05C1A05847D685D355B4BB1C56948167906E6688EA0C461983A4CF8C02479E5A668%
+E0EF19FDD690D62E2D410C647510565F9394B6A19C8A021A3CB6C0E86DF3C543E7762C6817A4F2E6CB8B889516E8117B%
+152A722481103D21C6636D2F2580A3995BAA29A5FD47EAE1F76BE504FB5B50266D2BA1825D31F5DD62A87C3203DC4CC7%
+A52C7230508057930682E2E8AEB3A7087FAF5934AE1072EF2A9DAE78ACE233EC53B5C999D228A82A37A14EABFCCC7E58%
+9B276D45E1B42A079C04BD053057A1312E202EC9E2C81054DBA192164FBE243598FE2F0569DC1BB84DE3DE072F1AE86C%
+F5C18AE2D3FE7277D313A82BD45797AE0C0B0687D8000401BE93B612895906533082064F30820437A003020102021427%
+2B63C8CC1D4D2D9B8451726CF49C5E3251AEDE300D06092A864886F70D01010B0500304F3126302406035504030C1D53%
+534C2E636F6D20433250412052534120526F6F74204341203230323531183016060355040A0C0F53534C20436F72706F%
+726174696F6E310B3009060355040613025553301E170D3235313232323138313733305A170D33303132323131383137%
+33305A304A3121301F06035504030C1853534C2E636F6D20433250412049434120523120323032353118301606035504%
+0A0C0F53534C20436F72706F726174696F6E310B300906035504061302555330820222300D06092A864886F70D010101%
+05000382020F003082020A0282020100CB3AB4CDB89CCB162956B879A71EF86BF6F9D88F72C3A698131AAD032A41DA61%
+1E2E470852BD1E7451BE5D04EC7A82B6C0FBFA0FE827A58BE8FE62F30C60F1035F481ACA73017F7395E4194E6ECC4E7A%
+35DE5811E1D78217DCD2164743779BDF481988799FA339A4594E5EE04E0B4797F27542D7763DB67FA422DCED07C66F1F%
+D472468CD651C7B5B77AF293F92327D580021250758A70A068E9E7BC84287C9C2AEA29A9C02FFEC97611194655B02F63%
+EA7D9EF415B044A440DE40365C448A546B5748FFBB116FA4D5EA8EC21ED77CD8BCCE69BFA01F004D93453B992E79D2CF%
+019E9F29BB46D9147863309633519C5E936DFAE5344A5878B3296C5D7CB8751B953C9977217BD8B44AEBDACDC7080AD6%
+04C9A2DEAE97B3B65196DA929BC3B2BB50C4FEB6A44C03955D2D926A4F62E5E02AF769A01B9C04D5B99300DAD1BB5E0E%
+080E4F08C60BAFF9294CD0C904ECEBF3B271507B76276891F95088B87735D8CDA1E1D7D329E74AC687545924C267B26D%
+070935DBBACE18B846A5E00B8BDAE1A79F6ACE6016D21012C4F7C1DE19737955E070B4EFEACCC7FE761C894E660A6988%
+2D10EDC346A22AE47F8CD4129C57462D581862D5CAA8FA7EF8C2D9616A16CB355DA093A3B265A82FEDEF98E7FC7EBA48%
+F4AAA171FC93AF7FEAA74E18738869D542C0F98492854F10CB54B33D3AF8DD29651179CA439E96B887589621EFD1917B%
+0203010001A38201263082012230120603551D130101FF040830060101FF020100300E0603551D0F0101FF0404030201%
+0630290603551D250422302006082B0601050507030406082B06010505070324060A2B0601040183E85E0201301D0603%
+551D0E04160414393D1047DC978FAF887B4D73181DCDE5EEA4A52A30170603551D200410300E300C060A2B0601040183%
+E85E0101301F0603551D23041830168014FC2A4A753A80FA996393F07357ECBE93B07DC37B307806082B060105050701%
+01046C306A302406082B060105050730018618687474703A2F2F6F6373702D633270612E73736C2E636F6D304206082B%
+060105050730028636687474703A2F2F6372742D633270612E73736C2E636F6D2F53534C2E636F6D2D433250412D526F%
+6F742D323032352D5253412E636572300D06092A864886F70D01010B05000382020100CE36FA3EEF0F96362D8EAF1155%
+66FF7B7F032B0D006B56F5CBAD1EBD2A81ADA5A6D04DA33E1493E493110C69D5E48CA86EE637540816E2259CEC656628%
+3C333DA21A9AA2BBCD67644AE7BE742104A16EC3AB26C43B2CDA55B9FD474E04E08D789B3783C4743BC54761EF6D4172%
+A4DB5D4353C9964EE51DE0043ADFA8DD2ED1AF5897D6E7F45F0472233C6BCF0BBD3901AB068C93A88FA70F76593EE104%
+92F5F7D9FB466205AB6E6ED48846A0B32F2A6A5FA54EDAF8D4FCCCD9A33CA977451B0AC1F998B939CBCCA171C02A8212%
+71D3E4F625E251216DD615DFE4538D6F4A7D178E5EC0BA0CD50E777921817ACEEDF71C1D9B8EB6B28A42569D8F6B412A%
+0EFE6B9C8BEE1AA328CF5FF3E9D0641ED6EEC2894B18EB92CFF5AFC227054DB891A1372599E6FD80DCF4BCC7377BBEB4%
+012D6758F02FE7C3B38B71E544037A30B6A5B2753E5B237E3BD354A63AB9C7CC0E1C3315D56A357A81767F2FFE57DA69%
+F80C3E3FEF548F018B7B46C3639EFA1FEDC47F2F70842BF65682F4A7CB24D76C5E247B3ABDA9583B181169B39C8FD270%
+74FF8B6E26BBC3AB45C75305969C47B5C646AB5EF5FC888B1968A3350FE57C6A9565B5ABEBB9FFBAB8E09B4A47B2CEEC%
+152F89027D15EEAF9C0C4DC4C9CE01F5323D8FF726340BFE228B7AEDF95E5E675F51145BDB2456FBD159A1B7DE169A66%
+09B6D1862EFA077D7E95799B44667C3685F6F5A36773696754737432A169747374546F6B656E7381A16376616C59148B%
+3082148706092A864886F70D010702A082147830821474020101310F300D06096086480165030402010500308187060B%
+2A864886F70D0109100104A07804763074020101060A2B0601040183BF3001013031300D060960864801650304020105%
+000420F8A79AE8E70760D19D9DA72F1003C00A2244D6C9AB8C9F3E79C187E674717161020900BF5F82EE3BCBFE521815%
+32303236313232363138353433322E32333532365A3003800101020900D60A07DC446AE61DA0821066308204F6308203%
+5EA003020102021461DB4628328A8C8D4A06B7BFFE60E3026C3F71B7300D06092A864886F70D01010B0500307B310B30%
+09060355040613025553310B300906035504080C0243413116301406035504070C0D53616E204672616E636973636F31%
+193017060355040A0C104F70656E4149204F70436F2C204C4C43310C300A060355040B0C03545341311E301C06035504%
+030C154F70656E4149205453412049737375696E67204341301E170D3236303430383137343632365A170D3337303730%
+393137343632365A3075310B3009060355040613025553310B300906035504080C0243413116301406035504070C0D53%
+616E204672616E636973636F31193017060355040A0C104F70656E4149204F70436F2C204C4C43310C300A060355040B%
+0C035453413118301606035504030C0F4F70656E414920545341204C656166308201A2300D06092A864886F70D010101%
+05000382018F003082018A0282018100EACAC5AD94FDF0FD279FC778A76104CAFF0E29612AFBA188CD5FA8A2979D0E89%
+2F8B91C81FBCB096903D081C5582C1968E366A15AD8969E890DB2C443283A80ACD77E535E8EEA8645BFEB8E08E9DE702%
+20A128C335DDA71037E922F7094D979AB48473C02E7CA9504728A0B4F0691FF0B087297A59FE0F14143542F9D9695217%
+4A2037F268CC0FF12DB78296201B4B110E46125C3DA41486B84B456638A24E4D27CA95BA750CCC4E876A9F74C3201505%
+01245F0DC47E5CAEFE1DF31F0B95ED0091DF3CF5869B2A125E0ED60F1CD0DDC9FA0DC84DC3C9845A18492CE438731A60%
+52B84CEEC6F3B7B6D8DD6AA9CE20BA5DD6C45C351064F2032311533F628E6505115D702BD4C96B09814552E81A57ED5A%
+465DDA5D769C257910688351A498847591729855FFD8E34362B1ED69672741BCC58FF26A072B8349E8E12D18340EBB39%
+07AF67BDB4951EC802B2BD4567CD720188945F554B062CADAFEDA5F424AF77033E838A64518F918C0C39964BB03DAEFA%
+0499A13E188C3DF0BE1736A12EF563B50203010001A3783076300C0603551D130101FF04023000300E0603551D0F0101%
+FF0404030206C030160603551D250101FF040C300A06082B06010505070308301D0603551D0E04160414A4275482A28A%
+807B3DC586CD3F70D9C283995178301F0603551D23041830168014F214F0B0C717543D234385DCCA73D072803DB8A830%
+0D06092A864886F70D01010B0500038201810020FB244F41C0C0BC98B2321220108D20994835124FC446567EA73E3FB6%
+A523F92A483EE0519D1F454078C1BB834E9350C99B279668DF4DCEF2F61CD279ABEFEAC11FDA3FF5985908E670CD89F4%
+EE478BAACBECFF8C7E14E146D891E69CB81EE43446FF61D278F87D3839E352ED1B5F66E873C000723BE4A8AB8E861B2A%
+A33721F93BDF7B5C54D84CC76A2A4B7FCF437460058073A3C9D177AF87A9FDB5B1846A6EBF882ACE9AA19AABA29E8248%
+070C37C502635197DB527C6F1E67C9690842D5CFF5FBAD1B5E8B90E2E008793C2E1B13836A9EA5E825418F851001EDE4%
+18C1A03A8DFE9D52501AEF87DEE164CD55F92120DFB629EF9F276ED1BA3446AB4A224FE7621577DD4523DD612DC23129%
+8FC4B97E790206ABB457D4C1ECCF1D06E15C7B6549B019EB4DABA4C727404EA6B4B58FCF7CC3B443A776D35E3063EEA8%
+17AE35287464AB5A35E35B2F3A3E4E0A61D6304D439BFF4E2EC621B93E3A2C20195730756A8E644BA2D009D116D7A067%
+26416D67F8037076B8252656F9912627C34B493082057E30820366A0030201020214048D04CAC6C50BC5DA19B0BCF14E%
+1195A5EABC19300D06092A864886F70D01010B05003078310B3009060355040613025553310B300906035504080C0243%
+413116301406035504070C0D53616E204672616E636973636F31193017060355040A0C104F70656E4149204F70436F2C%
+204C4C43310C300A060355040B0C03545341311B301906035504030C124F70656E41492054534120526F6F7420434130%
+20170D3236303430383137343632365A180F32313236303430393137343632365A307B310B3009060355040613025553%
+310B300906035504080C0243413116301406035504070C0D53616E204672616E636973636F31193017060355040A0C10%
+4F70656E4149204F70436F2C204C4C43310C300A060355040B0C03545341311E301C06035504030C154F70656E414920%
+5453412049737375696E67204341308201A2300D06092A864886F70D01010105000382018F003082018A028201810089%
+BCD4B9E2C8A10BBE61BBDE3C64667EA7BE9C6D10D3A93007263C04F4E06B2039DF9534EDA9A2650848DB378632838ECC%
+0A4AA0C0F3346CA0C098CD2B9FA5F4CB7CD90F26DE7EC94DA2EF635B91E6F659A8D201FA4EF9D9382B5A0ECD605A9881%
+98A8D753C6E319D62E48AC435709E994F247F96C458A1560B7F7AE2F5EA2354E853885699F349DD04DD8433DCD346DFC%
+6393FCD370BB4AE876E86A4E6649A0EDFCF818BEEF9A17B7A877ACEFB738CCB9D42A33C4760FD6401177CBFEC75D172D%
+40D3DE8B3CC018D640144199CB943F2C7D006B52FC9ECA50B709474515E1052355FAB14F6F549895F47DBAF868E1221C%
+7ADC8A91438B15B62E1243B1621CA0BECA248E2EEFBFA4D14DE8B83F31CF263DC50050EAF2D9242064EDD5739E2E7078%
+AADE563C05F9D480A2E8ADAFF6FBA8A35CCB68AB44DB3077F2C434746B556DC687FBF2323C9E710E4513F7EC500FFBFE%
+D6043126BBD0C44D61E242DBAFC32B6E5F2B191BE6E2B0EF8D5C44CD1FC0737D8FA2E9BD6D82BC256584083069ED1502%
+03010001A37B307930120603551D130101FF040830060101FF020100300E0603551D0F0101FF04040302010630130603%
+551D25040C300A06082B06010505070308301D0603551D0E04160414F214F0B0C717543D234385DCCA73D072803DB8A8%
+301F0603551D2304183016801458C240A03C47762BA8E66EA891968E96C8B7D9E4300D06092A864886F70D01010B0500%
+038202010092EC375CDE6CEB64DAAEA111093072AEDC7208F53BBC0F7A3DD6C6E12FF683337DE81F5740184E4C99AA6B%
+D499D9148BDB6BD64CF8CAD05933D3A1A0385C23884424FB87E1F6930627BCA1ED4C5F675DFF35AB31D2EC7B11D44043%
+374FC2841B9CBA64C80FB0A21D7E9A36F8E1D082B35043B2E055BD8094C859524E4A74DE5DC745589BB7FA30AA3BDC47%
+BCD52E2CB93818632C795AB7DD55AD3D42DF8803CFF168FE7300D45AB7DE24029791C0E767FEDCA60AF3A54611B3511C%
+7F12CF8DAF5FE318C8B840C6BDE3F9D64B71D0645DE564C24BC05E77D13DC75B9E15CF7BFD9494E7014B0851DAFB64F4%
+AB11F03594F1F6BE7E2B0EDDB29A3D50DD50C396648E6DAB0C739F28063B0477D097ED6F454FB1332E5F46EB83B6A961%
+1FBCD782AEF8806FC2E3691530E66D7C3A44922B06982DAFDC34C1BEA52A48E787C8DE380CB5040C33CAE3845070F1B2%
+1E4BDE8D4FF69119DC5F85FAF1E6D1D7CAA7EEB49FF621782981F0E3705877011086A43A4B978346E8DAC26A76C9A912%
+CB211C0F45BE65B1A0862E80BC594B4D9B431F6DB4D784E0FCF0D5C861900D438E136A9DC3F1213C845D06FE3BD6D823%
+39450B5F1D710DFA32FDA0809544B54F00E5C374FDE24E877286F4F05101871E08BDD4B52B356C061092A43B6B6A9DBA%
+FDC03B079C76C20CD518397F49DAE3941C3E50086AD74CE289619DEFEBCFC5C3406E707A38308205E6308203CEA00302%
+0102021413503B6C898CF02403332C8FF74F8EFB7D82EC1B300D06092A864886F70D01010B05003078310B3009060355%
+040613025553310B300906035504080C0243413116301406035504070C0D53616E204672616E636973636F3119301706%
+0355040A0C104F70656E4149204F70436F2C204C4C43310C300A060355040B0C03545341311B301906035504030C124F%
+70656E41492054534120526F6F742043413020170D3236303430383137343632355A180F323132363034303931373436%
+32355A3078310B3009060355040613025553310B300906035504080C0243413116301406035504070C0D53616E204672%
+616E636973636F31193017060355040A0C104F70656E4149204F70436F2C204C4C43310C300A060355040B0C03545341%
+311B301906035504030C124F70656E41492054534120526F6F7420434130820222300D06092A864886F70D0101010500%
+0382020F003082020A0282020100F692E9D214BAAD9EE11AAC75A8561BD8AAB1B36A925F9679F592B7142D24F8BFC01A%
+AF60BEC19ACD799ADC6C9AFE369AC19816A43FE42C9DBAA5A55073B30AC2F91AF3C4492F78BDD2ECBCE73FF49BD11A0F%
+F2A061A22C8925CA51061117F925109CD2C62FF489C441120EFE261ED36D35CDECBB356040A88551BEF6EE9098F12AD8%
+9D7A106B6AD92ED963F3E5145C29C58622C18A1C68CDEB389EA950965B2343FB38FF427C3B3AA1512F25C948DC31FF50%
+72EEF07CA177CD186F8161F33FBF6EE8D21BB1A60836E46B32FBFE77A85E9B5CDDDD31904C8E65FF1681CB41CE283153%
+CA1843CE48046E7DD66416B32910E4B42E3AB7545A725657F3A86A7D1EEFE6611FDD65C80E480949993274F00AA2CCDD%
+930053AC23BD828520B1EFBEED1DA17700EE3A4633A29EECAFE9063166B4666FB28993A07E950E0F21CE41F85EF08EE9%
+CDB9C0D5335D78D0D02731CF503072731D1EDA6AC2C093CFADDC0F6487F6FB084E8876F53EEFFF922C99772E0BF606DC%
+98B69D09033AFDF41A09C78F5F5AE97E480D092BB51E8A831B04F25B153C2C1003AF91A29D41B75268D10D111A19BFB0%
+C0DA4F60BDEE29AAED878D715C288C8D88A325146345D805FC7B618F6C46543B185CC9B082AF83C8B1233F1C9F1A5BEE%
+A2D754B52A53AEBB85DBA6FA979EEC848972F37A40C916B68558475BF1246139A24CDED8C6A822F29EBF5B4C2CCB0203%
+010001A366306430120603551D130101FF040830060101FF020101300E0603551D0F0101FF040403020106301D060355%
+1D0E0416041458C240A03C47762BA8E66EA891968E96C8B7D9E4301F0603551D2304183016801458C240A03C47762BA8%
+E66EA891968E96C8B7D9E4300D06092A864886F70D01010B0500038202010058F881910C98F26C61FEC8861DD65B841D%
+A6D6BEB8A65D0C5D49CBB8A129CD2D9DB858F9F084893D3CF86FD56A1FB42AA25592F06781995EB5540CFB9A4680E302%
+510053C00E03C18857DEEF82557EE3F47D18EB0F26FC83FF21A8C1ACDEDB1B93AB19CDD03076183A939DCEAA67030D39%
+1A2E8074DF6DF07E13762FE9EA50418B383D6CE5E03EEE2FDB6454365E11BE6245B6D121B4803C8C18EBDA9CD64AA9D5%
+54655B6BD1587EC04987EBEB4B5F920C3B94D79A86F6A159CE47F038ACC3B07F037464D1C0523BA1B17B286BE10E6997%
+F802180C28173B27FFAEA4109EF765CBA0F4EAB9BD94CE44E298B10A4868EE55A921A5608FFECAD67DD17B86209C0EF3%
+A878D0C6DA402EC881050B5C62A82AC1FB56E71879078E11AFECE5DBD370FE46CC63A864F13CE9AFA564BC5EBF85082D%
+1EB0CEE3B9D3A411D752BB708B869DFB2EBF0AF6D2552B23422B435CECA182613FCF71EDB0F797E9E4CBC23CFCAC77B7%
+B6DC20C14CE989B20FB22F7FC37E92649C08B584DECC96FD89B04BB5437DD2E9AD86FD19D92D9FBD00EEC0B44756237C%
+4815910E4E0F6789207B6208C1C95E55F1F606C65123576FEF87BE14204679BE9402B1C820289D958A882655056652EF%
+187FD94BBAA85A14E9C22CAD9F0BC35C42F3A1F5276479718C0A5A9EFDB9F9457907701EE16A03B537968E58FD45BF54%
+258C83033D0FD9263323D05877A6B83182036830820364020101308193307B310B3009060355040613025553310B3009%
+06035504080C0243413116301406035504070C0D53616E204672616E636973636F31193017060355040A0C104F70656E%
+4149204F70436F2C204C4C43310C300A060355040B0C03545341311E301C06035504030C154F70656E41492054534120%
+49737375696E67204341021461DB4628328A8C8D4A06B7BFFE60E3026C3F71B7300D06096086480165030402010500A0%
+820125301A06092A864886F70D010903310D060B2A864886F70D0109100104302F06092A864886F70D01090431220420%
+BBF3CF340234545F0F135730FC6F35E4A0200A59DF14371A4F206DD610B809793081D5060B2A864886F70D010910022F%
+3181C53081C23081BF3081BC0420BD4FB9B2904C813667886EEF41E16DFE04D922079DBF5B924AD0A2C46046227A3081%
+97307FA47D307B310B3009060355040613025553310B300906035504080C0243413116301406035504070C0D53616E20%
+4672616E636973636F31193017060355040A0C104F70656E4149204F70436F2C204C4C43310C300A060355040B0C0354%
+5341311E301C06035504030C154F70656E4149205453412049737375696E67204341021461DB4628328A8C8D4A06B7BF%
+FE60E3026C3F71B7300D06092A864886F70D01010B050004820180BC10076B3CB2A54C3A50027ED13C7F01C62863471D%
+8F663C44C8BEC8D00833975191B2FFC685A29D410254997CDD40836D39D0CCA28CC6F40971AB3BB722979C864929BD6F%
+14839E1F56CBC47F371B5B040194909F296C1A4D8F6D13B2F9638885F246A9230D1CBFEA699BC84E9FD4880002992090%
+ECCB874C812382CE9DDDE52A6EDEDDDA27D389B15C11F1B0DCB6F8F66256EE5F410E7D4C4170A228055AC6DB4DB8FDFE%
+9134B2B3086852B28600CF09ABB63AD7475DD50E78FDDC031F6EE11537919EE4949B1EB4FAECD813F67564C3EA452D0C%
+E3E3F3573BBA56F3CD7955FC3E3CC1F2622F4799792981D79B0FF393757EA0EA467A31DBB1AB070A2CFE992BBEDD766F%
+D4E4846F4D41344CE11DCF673C888D562677E1491180FD60CCC10B905D913BF28E4EDC8FF0D97B7738748405F6AB440A%
+423863185F8934D138417F2E61B1BC3CAA9293A959EAA7B4D4E2CF2C294C70B5667BC43EB5CC0FB40D757D7FF817417E%
+37950B116F3EB236D5B7355E9D8BAC471B72F6E6B999342FE6CC71657256616C73A1686F63737056616C73815907D730%
+8207D30A0100A08207CC308207C806092B0601050507300101048207B9308207B53081E9A2160414072DD28033978DB6%
+0E9EFCB806350D41D2A43AD6180F32303236313232353137303735365A3081983081953049300906052B0E03021A0500%
+0414DF8237535E53D833B1E0043D2435F175E6E10A190414393D1047DC978FAF887B4D73181DCDE5EEA4A52A02100BA5%
+FCE90E708CF2058031EE441C64738000180F32303236313232353137303735365AA011180F3230323730313031313730%
+3735355AA1223020301E06092B06010505073001060411180F32303136313232373137303735365AA1233021301F0609%
+2B060105050730010204120410264DBD532DD88B6E19792DCAC92A6544300D06092A864886F70D01010B050003820181%
+006C4C764DD7B0C49C4C9AECC07D123BCC86B1C637DAB054CD477E31F7F02ABB39E2E2A0F04BC1CB1F937DB5EE5B911A%
+271942E1136D58ACA968DCE143A11F8E835129E425A66977FE10F1D27CE041C319119AEA9CEED7998338DE4303F2F5C2%
+EBE2431F9E304E047D92A7319A871EF33C385A5AD0AD501365081DCFBE3A2F161FF1D6665630DE80528FF97AB7291E87%
+78CD8CDD6ECB7154AB0E3D2A7E2ACF87DBCF20CF31F57440828DA12BEEFAB7523C304BB7E539BFF7FFCB327C23D9C354%
+EE9C261116BB733F75E23A1FBE12C8D2545230A067BA756CE5EB5009254F48446071082E0FA03488A1EF73D0000E6577%
+B2C5FE76B475206CB17B3ABB230D7BBCC3EE38EA82CC1AED828CAEFF0FB6E86E18E353BC408B0C5D3B89D13C1A5B0178%
+0CFD426AF4E756A9C3C626E5CDD4C1FA0756D5CBAB1E69EAF61851440728D81CB569D7E12190DFA5E19E91B44D4D1D53%
+5D71DB2C1639039C7FF33EE0CE2D739FFFB4ACD70C0A73437B782651808B3968019B7BDD8AFDBF462ED95443F6E8BC89%
+3EA08205313082052D3082052930820311A003020102021013531621320D0B32795B3C5733D73B5D300D06092A864886%
+F70D01010B0500304A3121301F06035504030C1853534C2E636F6D204332504120494341205231203230323531183016%
+060355040A0C0F53534C20436F72706F726174696F6E310B3009060355040613025553301E170D323631313034313131%
+3830305A170D3237313130343131313735395A304D310B30090603550406130255533111300F060355040A0C0853534C%
+20436F7270312B302906035504030C2253534C2E636F6D204332504120494341205231204F43535020526573706F6E64%
+6572308201A2300D06092A864886F70D01010105000382018F003082018A0282018100BA238F053035702122DE0F2D18%
+3316A52E196819DBDE587F42AB16383BFECDBEF039D68C1E6FC01AAE73588F03A576CC716DEF114CC81D2FD3A07C6C48%
+042941C4A479C790BE0485C65A7A744FEE10305B9B133A0692DD9543E69FACDD36148D9CCA95888A863AE5CFA34AF638%
+10B592F6955BD3728D605C46B0F9F9B4DB2C3805D501178ECA00153051E5A2930B8BF82C90F17B188CD58E60EC48ECCE%
+A32FADB48863671D0CFFBD6E2AEEAB446BD078A52D791DE3FEA3341B20E094F22F3A6A5866FB4AD77FDD769DB2DE0B79%
+E4AAC38860364F71E51E90E55A2F5E11A5041E4495F1A421666D53BBD8762ECAE1D46116DAAAC8C2B88B4C5D295BED56%
+83E9103BDBAD7DBC21CF58C9DC3C311470DF71898A7EBE3E865EDE4CDDDC030BCC07F4E7813EF3C8026DFE9372AEDCF2%
+DB04AE5FC30071B20D244178DF3F5121ACF3B23C50ED31C4AD288F826600BF3723DC63D67CE87AAE67EDC6B9F88B19AC%
+05E9948A584D11B92950D16258AF5E86520300FB7E8C4F43DA447F9270907EA1BF98E30203010001A38187308184300C%
+0603551D130101FF04023000301F0603551D23041830168014393D1047DC978FAF887B4D73181DCDE5EEA4A52A300F06%
+092B06010505073001050402050030130603551D25040C300A06082B06010505070309301D0603551D0E04160414072D%
+D28033978DB60E9EFCB806350D41D2A43AD6300E0603551D0F0101FF040403020780300D06092A864886F70D01010B05%
+000382020100C39CDC55E4719C2FDE7AFE419BF0D439A0651B38A4D04A3D0DE0B2A6237B7628694F92906E61BDF6CFE8%
+81EC0AF6028E70FEDCD937B66709AE63F1FC92BA4107225A4469C91B34D5AE295B1115D8339717A862622752F93B3695%
+226366C3652BE472663B0C3D41C87398A7AF7B98656ABE58FBBE4E20D25FF9A7BEF6541738D205150819D6FD1B46A527%
+9F901AD2D0896A705EBC5993805A4D3B0D4887BC33A11FEF407EF6F38AB55BDE7EAE2437351F1689A421D156EF70080E%
+A4ECDBD43C40BC43C7C325428DF7FA3FE13B3B44DE9B3158872303E4E814D34BA388974B19D8A6A9BF2FAB4EDCFE4773%
+096E294D2320E949016C4B308A4FED08E3DE4647EB007CEBD2898286FADC0044A0540303A0F3D02B89B0DF5AB0385960%
+F2404ACD155FCFACF0D5A017AC4D73C3A6ECBFA16123DF39BE6BDF54EEC984EC41769961D6A89DD25B27A9508AE95FF1%
+C19531C506FA7C620C08FFECEED15A095D141E98D62B5199A76D1A997B7E0326D30D7D1C3F9FE9D514B7A9E02069A7E0%
+2A1DC8246295306A2F6490D1F11E34A3A9750AF12AEE947C76241EFB6E1170CCDBC9E9A4963E5106A718873F7DE39465%
+604B7DB7ECA70FD6BD989AB41FAAFC47E807780FC78E1D54F5B2CBFD3993BB3425CBD4C5B64FAEA529150C8A03487F12%
+610389B7500188F6785106D4A835CE3176C0A51EB0939FF4AD3FAD52F8D95C97B8ED4C01BB2663706164592675000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000%
+0000F65901006870E536A3DC080EFF97554AD9FF1CDA379784D22A86A4DFE39F3B66D1A11A2D5A46F4F845E14A0D54A2%
+1E2C3ACD33D2F6121F1BC16A777338DE9810527F3C807A55ABE7CBB3C155988972F2162A5156E153B74B60681C145755%
+D66A67AFB3B2738EBCF7E244823E5ECFE69691F445FDCBA0C519367836699C797FD7B7C6A9AB07099F571057F1666B53%
+43D0C2D35C506D57079654AE7179E1132A0A8A961134097DA908E9D422D34628AE5CC3C642F4856F47226A10133BBFE6%
+09544ED49CC81E025ECFA89DE8F8A67F8C1C76B96ED80A60FE232291E589618D9A2CFCE694A150658D45C786ACDE01A3%
+E937E651B4E6A6090F7C2501C367827C87C7A5A8A920%
+}}%
+\edef\archivestream{\the\pdflastobj\space 0 R}%
+\immediate\pdfobj{<< /Type /Filespec /F (zenodo-25665562-original.c2pa)
+ /UF (zenodo-25665562-original.c2pa)
+ /Desc (Archived Content Credentials for the original Zenodo PDF 25665562 only)
+ /EF << /F \archivestream >> /AFRelationship /Supplement >>}%
+\edef\archivename{\noexpand\pdfnames{/EmbeddedFiles << /Names [(zenodo-25665562-original.c2pa) \the\pdflastobj\space 0 R] >>}}%
+\archivename
+\endgroup
+\fi
+\end{document}

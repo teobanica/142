@@ -1,0 +1,9 @@
+Nonaffine three-trace survivor: 0 9 18 4 13 19 8 22 3 12 15 5 16 2 21 11 6 14 1 17 7 20 10
+Nonaffine three-trace survivor: 0 13 3 16 6 22 9 17 12 2 21 7 18 8 11 20 1 15 4 10 19 5 14
+Nonaffine three-trace survivor: 0 16 9 2 18 21 4 11 13 6 19 14 8 1 22 17 3 7 12 20 15 10 5
+Nonaffine three-trace survivor: 0 18 13 8 3 11 16 20 6 1 22 15 9 4 17 10 12 19 2 5 21 14 7
+case=0 supports=0 first=221 second=93 third=25 extra=4
+case=1 supports=0 first=5591277 second=21 third=21 extra=0
+case=2 supports=0 first=1515283 second=1 third=1 extra=0
+case=3 supports=0 first=1522059 second=1 third=1 extra=0
+case=4 supports=2694 first=4573050 second=0 third=0 extra=0

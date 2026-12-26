@@ -1,0 +1,7 @@
+# Two multipliers on the two square classes
+
+Use `sh check.sh full` for every prime from 5 to 4093. The program accepts any upper bound from 5 to 4095. The analytic argument in the paper handles ratios of even order and of order m. For each proper odd divisor e>1 of m, test the factorial matrices on the two parity sets of indices in [1,m-1] not divisible by e. Where these tests do not decide, test the reduced matrix directly, using the first two traces as polynomials in the second multiplier before multiplying full matrices. Only three (prime,e) combinations require this last check. The quick run reaches 103 and exercises all three. This is a calculation for two multipliers only.
+
+## Power graphs
+
+The separate powers.cpp covers all nonlinear permutation exponents d in (1,p-1) up to p = 8191. Its columns for singular tests are p, d, first mixed degree, number of minimizing indices, and number of multipliers still needing work after the first two reduced power traces. The last number is zero in all three rows. The final line gives total exponent pairs, pairs with a single minimizing index, and pairs requiring tests after the determinant. The search for indices stops once a reaches the best weight, since the other coordinate is positive. The short test reaches 73. The full test checks all 1,466,470 exponent pairs. Arithmetic is integral. The lazy elimination stores entries below 8192^3+8192 and normalizes with products below 2^53 in signed 64-bit integers.

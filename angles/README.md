@@ -1,0 +1,1 @@
+Run sh check.sh. Columns give degree, candidates after coefficient restrictions, candidates passing the value test, those removed by reflection, retained after degree tests, and admissible lifts up to sign.

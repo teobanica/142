@@ -1,0 +1,3 @@
+# Cubic invariant on the moved set
+
+Run sh check.sh from this directory. The program enumerates all 82 primes below 1024 congruent to 1 modulo 6. It constructs the odd and even blocks on retained degrees less than (p-1)/2 and not divisible by three. It first tests the coefficient matrix of z. On failure it tests F(t) for integral t starting with t=2 until finding a nonzero determinant. It fails if there is no witness. Each exceptional row gives prime, parity (1 for odd, 2 for even), evaluation point and determinant. All tested integers before modular reduction fit in signed 32-bit words. Larger primes are dealt with analytically.

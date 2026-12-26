@@ -1,0 +1,12 @@
+90 exact interpolation comparisons passed.
+single gap 1 2 51 [3, 17]
+single gap 1 4 600019 [7, 85717]
+single gap 2 2 43 [43]
+single gap 2 4 531195 [3, 5, 7, 5059]
+block 1 0 [4] 17 [17]
+block 1 0 [8] 85717 [85717]
+block 1 0 [4, 8] 82417 [73, 1129]
+block 2 0 [4] 43 [43]
+block 2 0 [8] 5059 [5059]
+block 2 0 [4, 8] 5449 [5449]
+Remaining: [(5449, 2, 0, [4, 8])]

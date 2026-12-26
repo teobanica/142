@@ -1,0 +1,4 @@
+p=31 e=5 checked 60 unordered pairs
+p=43 e=7 checked 126 unordered pairs
+p=103 e=3 checked 102 unordered pairs
+562 primes, 1912 odd proper divisor cases, 3 exceptions to determinant test, 288 directly tested pairs.
